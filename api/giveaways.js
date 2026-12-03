@@ -7,6 +7,34 @@ const MAX_FAILS = 5;
 const COOLDOWN_MS = 60 * 60 * 1000;
 const MAX_CAPACITY = 1000000;
 const UNLIMITED_CAPACITY = "unlimited";
+const MAX_EXPIRY_DAYS = 36500;
+const DAY_MS = 86400000;
+
+function parseDuration(value) {
+  if (value === "unlimited") return "unlimited";
+  if (typeof value === "string") {
+    if (!/^\d+$/.test(value.trim())) return null;
+    value = Number(value.trim());
+  }
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 1 && value <= MAX_EXPIRY_DAYS ? value : null;
+}
+
+function giveawayDuration(giveaway) {
+  const duration = parseDuration(giveaway.durationDays);
+  if (duration !== null) return duration;
+  const oldDuration = (Date.parse(giveaway.expiresAt) - Date.parse(giveaway.createdAt)) / DAY_MS;
+  return Number.isFinite(oldDuration) ? Math.min(MAX_EXPIRY_DAYS, Math.max(1, Math.round(oldDuration))) : 3;
+}
+
+function expiryFor(duration, now) {
+  return duration === "unlimited" ? null : new Date(now + duration * DAY_MS).toISOString();
+}
+
+function isExpired(giveaway, now) {
+  if (giveaway.durationDays === "unlimited" && giveaway.expiresAt === null) return false;
+  const expiry = Date.parse(giveaway.expiresAt);
+  return !Number.isFinite(expiry) || now >= expiry;
+}
 
 function isUnlimitedCapacity(value) {
   return typeof value === "string" && value.trim().toLowerCase() === UNLIMITED_CAPACITY;
@@ -132,6 +160,7 @@ function adminDetails(id, giveaway) {
     winners: giveaway.winners || 0,
     capacity: parsedCapacity !== null ? parsedCapacity : (giveaway.capacity || 0),
     expiresAt: giveaway.expiresAt,
+    durationDays: giveawayDuration(giveaway),
     url: giveaway.url || "",
   };
 }
@@ -144,8 +173,7 @@ async function handleGet(req, res) {
   if (giveawayId) {
     const giveaway = database.giveaways[giveawayId];
     if (!giveaway) return send(res, 404, { error: "Giveaway not found." });
-    const expiry = Date.parse(giveaway.expiresAt);
-    if (!Number.isFinite(expiry) || Date.now() >= expiry) {
+    if (isExpired(giveaway, Date.now())) {
       return send(res, 410, { error: "This giveaway has expired." });
     }
     const clientId = clientIdFor(req, res);
@@ -168,7 +196,7 @@ async function handleCreate(body, res) {
   const password = typeof body.password === "string" ? body.password.trim() : "";
   const capacity = parseCapacity(body.capacity);
   const probability = Number(body.probability);
-  const expiresInDays = Number(body.expiresInDays);
+  const expiresInDays = parseDuration(body.expiresInDays);
 
   if (!name || name.length > 60) return send(res, 400, { error: "Enter a giveaway name (up to 60 characters)." });
   if (!url) return send(res, 400, { error: "Enter a valid HTTP or HTTPS reward URL." });
@@ -177,8 +205,8 @@ async function handleCreate(body, res) {
     return send(res, 400, { error: `Winner capacity must be Unlimited or a whole number between 1 and ${MAX_CAPACITY}.` });
   }
   if (![10, 25, 50, 75, 100].includes(probability)) return send(res, 400, { error: "Choose a valid win probability." });
-  if (!Number.isInteger(expiresInDays) || expiresInDays < 1 || expiresInDays > 10) {
-    return send(res, 400, { error: "Choose an expiration period from 1 to 10 days." });
+  if (expiresInDays === null) {
+    return send(res, 400, { error: `Choose Unlimited or a whole number from 1 to ${MAX_EXPIRY_DAYS} days.` });
   }
 
   const database = await readDatabase();
@@ -203,7 +231,7 @@ async function handleCreate(body, res) {
     adminId,
     cd: {},
     createdAt: new Date(now).toISOString(),
-    expiresAt: new Date(now + expiresInDays * 86400000).toISOString(),
+    expiresAt: expiryFor(expiresInDays, now),
   };
 
   await writeDatabase(database);
@@ -221,8 +249,7 @@ async function handleCheck(req, body, res) {
   const giveaway = database.giveaways[giveawayId];
   if (!giveaway) return send(res, 404, { error: "Giveaway not found." });
   const now = Date.now();
-  const expiry = Date.parse(giveaway.expiresAt);
-  if (!Number.isFinite(expiry) || now >= expiry) return send(res, 200, { status: "expired" });
+  if (isExpired(giveaway, now)) return send(res, 200, { status: "expired" });
 
   if (!giveaway.cd || typeof giveaway.cd !== "object" || Array.isArray(giveaway.cd)) giveaway.cd = {};
   const clientId = clientIdFor(req, res);
@@ -286,6 +313,9 @@ async function handleAdminSave(body, res) {
   const currentPassword = typeof body.currentPassword === "string" ? body.currentPassword.trim() : "";
   const hasCapacity = Object.prototype.hasOwnProperty.call(body, "capacity");
   const newCapacity = hasCapacity ? parseCapacity(body.capacity) : parseCapacity(giveaway.capacity);
+  const hasDuration = Object.prototype.hasOwnProperty.call(body, "expiresInDays");
+  const oldDuration = giveawayDuration(giveaway);
+  const newDuration = hasDuration ? parseDuration(body.expiresInDays) : oldDuration;
 
   let safeUrl = "";
   if (newUrl) {
@@ -302,6 +332,10 @@ async function handleAdminSave(body, res) {
     return send(res, 400, { error: `Winner capacity must be Unlimited or a whole number between 1 and ${MAX_CAPACITY}.` });
   }
 
+  if (newDuration === null) {
+    return send(res, 400, { error: `Choose Unlimited or a whole number from 1 to ${MAX_EXPIRY_DAYS} days.` });
+  }
+
   const oldSafeUrl = safeRewardUrl(giveaway.url);
   const linkChanged = Boolean(safeUrl && safeUrl !== oldSafeUrl);
   const passwordChanged = Boolean(newPassword && newPassword.toLowerCase() !== String(giveaway.password || "").toLowerCase());
@@ -314,6 +348,10 @@ async function handleAdminSave(body, res) {
   if (safeUrl) giveaway.url = safeUrl;
   if (passwordChanged) giveaway.password = newPassword;
   giveaway.capacity = newCapacity;
+  if (hasDuration && newDuration !== oldDuration) {
+    giveaway.durationDays = newDuration;
+    giveaway.expiresAt = expiryFor(newDuration, Date.now());
+  }
   if (statsReset) {
     giveaway.attempts = 0;
     giveaway.winners = 0;
@@ -332,16 +370,12 @@ async function handleRestart(body, res) {
   if (!found) return send(res, 404, { error: "Admin link not found." });
 
   const giveaway = found[1];
-  let durationDays = Number(giveaway.durationDays);
-  if (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 10) {
-    const oldDuration = (Date.parse(giveaway.expiresAt) - Date.parse(giveaway.createdAt)) / 86400000;
-    durationDays = Number.isFinite(oldDuration) ? Math.min(10, Math.max(1, Math.round(oldDuration))) : 3;
-  }
+  const durationDays = giveawayDuration(giveaway);
 
   const now = Date.now();
   giveaway.durationDays = durationDays;
   giveaway.createdAt = new Date(now).toISOString();
-  giveaway.expiresAt = new Date(now + durationDays * 86400000).toISOString();
+  giveaway.expiresAt = expiryFor(durationDays, now);
   giveaway.attempts = 0;
   giveaway.winners = 0;
   giveaway.cd = {};

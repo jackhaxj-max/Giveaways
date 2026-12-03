@@ -78,10 +78,12 @@
             <option value="10">10%</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
           </select></div>
       </div>
-      <div><label class="lbl">Link Expires After</label>
-        <select id="g-exp" class="inp">
-          <option value="1">1 Day</option><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="8">8 Days</option><option value="9">9 Days</option><option value="10">10 Days</option>
-        </select></div>
+      <div><label class="lbl" for="g-exp">Link Expires After</label>
+        <select id="g-exp" class="inp" onchange="toggleCustomExpiry('g')">
+          <option value="1">1 Day</option><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="8">8 Days</option><option value="9">9 Days</option><option value="10">10 Days</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
+        </select>
+        <label for="g-exp-custom" class="sr-only">Custom expiry in days</label>
+        <input type="number" id="g-exp-custom" min="1" max="36500" step="1" disabled placeholder="Enter number of days" class="inp hidden mt-2"></div>
       <button type="submit" id="gen-btn" class="btn w-full shadow-lg shadow-indigo-600/20">
         <i data-lucide="link" class="w-5 h-5"></i><span>Generate Giveaway Links</span>
       </button>
@@ -152,11 +154,17 @@
             <input type="number" id="s-cap-custom" min="1" max="1000000" step="1" disabled placeholder="Enter number of winners" class="inp hidden mt-2 bg-white dark:bg-slate-800"></div>
           <div><label class="lbl" for="s-url">Destination URL</label><input type="url" id="s-url" class="inp bg-white dark:bg-slate-800"></div>
         </div>
+        <div><label class="lbl" for="s-exp">Link Expires After</label>
+          <select id="s-exp" class="inp bg-white dark:bg-slate-800" onchange="toggleCustomExpiry('s')">
+            <option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="8">8 Days</option><option value="9">9 Days</option><option value="10">10 Days</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
+          </select>
+          <label for="s-exp-custom" class="sr-only">Custom expiry in days</label>
+          <input type="number" id="s-exp-custom" min="1" max="36500" step="1" disabled placeholder="Enter number of days" class="inp hidden mt-2 bg-white dark:bg-slate-800"></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div><label class="lbl" for="s-old">Current Password</label><input type="password" id="s-old" maxlength="8" autocomplete="off" placeholder="Only needed to change it" class="inp bg-white dark:bg-slate-800 font-mono"></div>
           <div><label class="lbl" for="s-pass">New Password (3-8 chars)</label><input type="text" id="s-pass" maxlength="8" autocomplete="off" placeholder="Leave blank to keep current" class="inp bg-white dark:bg-slate-800 font-mono"></div>
         </div>
-        <p class="text-xs text-slate-500">Changing capacity keeps existing stats. Changing the reward link or password resets attempts and winners. Restart resets stats and extends the expiry period.</p>
+        <p class="text-xs text-slate-500">Changing capacity or expiry keeps existing stats. Changing the expiry starts the new period from now; Unlimited never expires. Changing the reward link or password resets attempts and winners. Restart resets stats and renews the expiry period.</p>
         <button type="button" id="save-btn" onclick="handleSave()" class="btn px-6 py-2.5 text-sm"><i data-lucide="save" class="w-4 h-4"></i><span>Save Changes</span></button>
         <div class="pt-4 mt-2 border-t border-slate-300 dark:border-slate-700 space-y-4">
           <div class="flex items-center justify-between gap-4">
@@ -288,6 +296,26 @@ function setCapacity(prefix, capacity) {
   toggleCustomCapacity(prefix);
 }
 
+function toggleCustomExpiry(prefix) {
+  const isCustom = $(prefix + '-exp').value === 'custom';
+  const input = $(prefix + '-exp-custom');
+  input.classList.toggle('hidden', !isCustom);
+  input.disabled = !isCustom;
+  input.required = isCustom;
+}
+function expiryValue(prefix) {
+  const selected = $(prefix + '-exp').value;
+  if (selected === 'unlimited') return selected;
+  return Number(selected === 'custom' ? $(prefix + '-exp-custom').value : selected);
+}
+function setExpiry(prefix, duration) {
+  const value = String(duration);
+  const isPreset = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'unlimited'].includes(value);
+  $(prefix + '-exp').value = isPreset ? value : 'custom';
+  $(prefix + '-exp-custom').value = isPreset ? '' : value;
+  toggleCustomExpiry(prefix);
+}
+
 // ============ CREATOR ============
 async function handleCreate(event) {
   event.preventDefault();
@@ -303,7 +331,7 @@ async function handleCreate(event) {
         password: $('g-pass').value,
         capacity: capacityValue('g'),
         probability: Number($('g-prob').value),
-        expiresInDays: Number($('g-exp').value)
+        expiresInDays: expiryValue('g')
       })
     });
     const base = location.origin + location.pathname;
@@ -402,10 +430,11 @@ async function loadAdmin() {
     $('s-attempts').textContent = data.attempts || 0;
     $('s-winners').textContent = data.winners || 0;
     $('s-capacity').textContent = data.capacity === 'unlimited' ? 'Unlimited' : (data.capacity || 0);
-    $('s-expiry').textContent = new Date(data.expiresAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    $('s-expiry').textContent = data.durationDays === 'unlimited' && data.expiresAt === null ? 'Unlimited' : new Date(data.expiresAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
     if ($('settings-body').classList.contains('hidden')) {
       $('s-url').value = data.url || '';
       setCapacity('s', data.capacity || 1);
+      setExpiry('s', data.durationDays);
     }
     showView('admin');
   } catch (error) {
@@ -426,7 +455,10 @@ async function handleSave() {
   const currentPassword = $('s-old').value.trim();
   const password = $('s-pass').value.trim();
   const capacity = capacityValue('s');
+  const expiresInDays = expiryValue('s');
   if ($('s-cap').value === 'custom' && !$('s-cap-custom').reportValidity()) return;
+  if ($('s-exp').value === 'custom' && !$('s-exp-custom').reportValidity()) return;
+  if (expiresInDays !== 'unlimited' && (!Number.isSafeInteger(expiresInDays) || expiresInDays < 1 || expiresInDays > 36500)) return alert('Expiry must be a whole number from 1 to 36,500 days.');
   if (url && !okUrl(url)) return alert('Reward link must start with http:// or https://');
   if (capacity !== 'unlimited' && (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 1000000)) return alert('Capacity must be a whole number from 1 to 1,000,000.');
   if (password && (password.length < 3 || password.length > 8)) return alert('New password must be 3-8 characters.');
@@ -437,7 +469,7 @@ async function handleSave() {
   try {
     const result = await apiRequest('', {
       method: 'POST',
-      body: JSON.stringify({ action: 'admin-save', adminId: ADMIN_ID, url, currentPassword, password, capacity })
+      body: JSON.stringify({ action: 'admin-save', adminId: ADMIN_ID, url, currentPassword, password, capacity, expiresInDays })
     });
     $('s-old').value = '';
     $('s-pass').value = '';
