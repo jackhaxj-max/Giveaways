@@ -6,6 +6,25 @@ const COOKIE_NAME = "passdrop_client";
 const MAX_FAILS = 5;
 const COOLDOWN_MS = 60 * 60 * 1000;
 const MAX_CAPACITY = 1000000;
+const UNLIMITED_CAPACITY = "unlimited";
+
+function isUnlimitedCapacity(value) {
+  return typeof value === "string" && value.trim().toLowerCase() === UNLIMITED_CAPACITY;
+}
+
+function parseCapacity(value) {
+  if (typeof value === "string") {
+    const trimmed = value.trim().toLowerCase();
+    if (trimmed === UNLIMITED_CAPACITY) return UNLIMITED_CAPACITY;
+    if (!/^\d+$/.test(trimmed)) return null;
+    const parsed = Number(trimmed);
+    return Number.isSafeInteger(parsed) && parsed >= 1 && parsed <= MAX_CAPACITY ? parsed : null;
+  }
+  if (typeof value === "number") {
+    return Number.isSafeInteger(value) && value >= 1 && value <= MAX_CAPACITY ? value : null;
+  }
+  return null;
+}
 
 function send(res, status, payload) {
   return res.status(status).json(payload);
@@ -105,12 +124,13 @@ function publicGiveaway(giveaway, cooldownUntil = 0) {
 }
 
 function adminDetails(id, giveaway) {
+  const parsedCapacity = parseCapacity(giveaway.capacity);
   return {
     id,
     name: giveaway.name || "",
     attempts: giveaway.attempts || 0,
     winners: giveaway.winners || 0,
-    capacity: giveaway.capacity || 0,
+    capacity: parsedCapacity !== null ? parsedCapacity : (giveaway.capacity || 0),
     expiresAt: giveaway.expiresAt,
     url: giveaway.url || "",
   };
@@ -146,15 +166,15 @@ async function handleCreate(body, res) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const url = safeRewardUrl(body.url);
   const password = typeof body.password === "string" ? body.password.trim() : "";
-  const capacity = Number(body.capacity);
+  const capacity = parseCapacity(body.capacity);
   const probability = Number(body.probability);
   const expiresInDays = Number(body.expiresInDays);
 
   if (!name || name.length > 60) return send(res, 400, { error: "Enter a giveaway name (up to 60 characters)." });
   if (!url) return send(res, 400, { error: "Enter a valid HTTP or HTTPS reward URL." });
   if (password.length < 3 || password.length > 8) return send(res, 400, { error: "Password must be 3–8 characters after trimming spaces." });
-  if (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > MAX_CAPACITY) {
-    return send(res, 400, { error: `Winner capacity must be between 1 and ${MAX_CAPACITY}.` });
+  if (capacity === null) {
+    return send(res, 400, { error: `Winner capacity must be Unlimited or a whole number between 1 and ${MAX_CAPACITY}.` });
   }
   if (![10, 25, 50, 75, 100].includes(probability)) return send(res, 400, { error: "Choose a valid win probability." });
   if (!Number.isInteger(expiresInDays) || expiresInDays < 1 || expiresInDays > 10) {
@@ -233,7 +253,7 @@ async function handleCheck(req, body, res) {
   }
 
   entry.fails = 0;
-  if (Number(giveaway.winners || 0) >= Number(giveaway.capacity || 0)) {
+  if (!isUnlimitedCapacity(giveaway.capacity) && Number(giveaway.winners || 0) >= Number(giveaway.capacity || 0)) {
     await writeDatabase(database);
     return send(res, 200, { status: "full" });
   }
@@ -265,7 +285,7 @@ async function handleAdminSave(body, res) {
   const newPassword = typeof body.password === "string" ? body.password.trim() : "";
   const currentPassword = typeof body.currentPassword === "string" ? body.currentPassword.trim() : "";
   const hasCapacity = Object.prototype.hasOwnProperty.call(body, "capacity");
-  const newCapacity = hasCapacity ? Number(body.capacity) : Number(giveaway.capacity);
+  const newCapacity = hasCapacity ? parseCapacity(body.capacity) : parseCapacity(giveaway.capacity);
 
   let safeUrl = "";
   if (newUrl) {
@@ -278,8 +298,8 @@ async function handleAdminSave(body, res) {
   if (newPassword && (!currentPassword || currentPassword.toLowerCase() !== String(giveaway.password || "").toLowerCase())) {
     return send(res, 403, { error: "Current password is incorrect." });
   }
-  if (!Number.isSafeInteger(newCapacity) || newCapacity < 1 || newCapacity > MAX_CAPACITY) {
-    return send(res, 400, { error: `Winner capacity must be between 1 and ${MAX_CAPACITY}.` });
+  if (newCapacity === null) {
+    return send(res, 400, { error: `Winner capacity must be Unlimited or a whole number between 1 and ${MAX_CAPACITY}.` });
   }
 
   const oldSafeUrl = safeRewardUrl(giveaway.url);
@@ -287,7 +307,7 @@ async function handleAdminSave(body, res) {
   const passwordChanged = Boolean(newPassword && newPassword.toLowerCase() !== String(giveaway.password || "").toLowerCase());
   const statsReset = linkChanged || passwordChanged;
   const currentWinners = Number(giveaway.winners || 0);
-  if (!statsReset && newCapacity < currentWinners) {
+  if (!statsReset && !isUnlimitedCapacity(newCapacity) && newCapacity < currentWinners) {
     return send(res, 400, { error: "Capacity cannot be less than the number of winners already recorded." });
   }
 

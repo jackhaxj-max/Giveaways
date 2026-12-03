@@ -67,8 +67,12 @@
       <div><label class="lbl">Secret Password (3-8 chars)</label>
         <input type="text" id="g-pass" required minlength="3" maxlength="8" placeholder="e.g. WIN" class="inp font-mono"></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div><label class="lbl">Winner Capacity</label>
-          <input type="number" id="g-cap" min="1" value="50" required class="inp"></div>
+        <div><label class="lbl" for="g-cap">Winner Capacity</label>
+          <select id="g-cap" class="inp" onchange="toggleCustomCapacity('g')">
+            <option value="10">10</option><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
+          </select>
+          <label for="g-cap-custom" class="sr-only">Custom winner capacity</label>
+          <input type="number" id="g-cap-custom" min="1" max="1000000" step="1" disabled placeholder="Enter number of winners" class="inp hidden mt-2"></div>
         <div><label class="lbl">Win Probability</label>
           <select id="g-prob" class="inp">
             <option value="10">10%</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
@@ -140,7 +144,12 @@
       </button>
       <div id="settings-body" class="hidden border-t border-slate-200 dark:border-slate-700 px-4 py-4 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div><label class="lbl" for="s-cap">Winner Capacity</label><input type="number" id="s-cap" min="1" max="1000000" step="1" required class="inp bg-white dark:bg-slate-800"></div>
+          <div><label class="lbl" for="s-cap">Winner Capacity</label>
+            <select id="s-cap" class="inp bg-white dark:bg-slate-800" onchange="toggleCustomCapacity('s')">
+              <option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
+            </select>
+            <label for="s-cap-custom" class="sr-only">Custom winner capacity</label>
+            <input type="number" id="s-cap-custom" min="1" max="1000000" step="1" disabled placeholder="Enter number of winners" class="inp hidden mt-2 bg-white dark:bg-slate-800"></div>
           <div><label class="lbl" for="s-url">Destination URL</label><input type="url" id="s-url" class="inp bg-white dark:bg-slate-800"></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -259,6 +268,26 @@ function showStatus(tone, icon, title, text) {
   $('st-text').textContent = text || '';
 }
 
+function toggleCustomCapacity(prefix) {
+  const isCustom = $(prefix + '-cap').value === 'custom';
+  const input = $(prefix + '-cap-custom');
+  input.classList.toggle('hidden', !isCustom);
+  input.disabled = !isCustom;
+  input.required = isCustom;
+}
+function capacityValue(prefix) {
+  const selected = $(prefix + '-cap').value;
+  if (selected === 'unlimited') return selected;
+  return Number(selected === 'custom' ? $(prefix + '-cap-custom').value : selected);
+}
+function setCapacity(prefix, capacity) {
+  const value = String(capacity);
+  const isPreset = ['10', '20', '50', '100', 'unlimited'].includes(value);
+  $(prefix + '-cap').value = isPreset ? value : 'custom';
+  $(prefix + '-cap-custom').value = isPreset ? '' : value;
+  toggleCustomCapacity(prefix);
+}
+
 // ============ CREATOR ============
 async function handleCreate(event) {
   event.preventDefault();
@@ -272,7 +301,7 @@ async function handleCreate(event) {
         name: $('g-name').value,
         url: $('g-url').value,
         password: $('g-pass').value,
-        capacity: Number($('g-cap').value),
+        capacity: capacityValue('g'),
         probability: Number($('g-prob').value),
         expiresInDays: Number($('g-exp').value)
       })
@@ -372,11 +401,11 @@ async function loadAdmin() {
     $('a-title').textContent = data.name ? data.name + ' · Admin' : 'Admin Dashboard';
     $('s-attempts').textContent = data.attempts || 0;
     $('s-winners').textContent = data.winners || 0;
-    $('s-capacity').textContent = data.capacity || 0;
+    $('s-capacity').textContent = data.capacity === 'unlimited' ? 'Unlimited' : (data.capacity || 0);
     $('s-expiry').textContent = new Date(data.expiresAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
     if ($('settings-body').classList.contains('hidden')) {
       $('s-url').value = data.url || '';
-      $('s-cap').value = data.capacity || 1;
+      setCapacity('s', data.capacity || 1);
     }
     showView('admin');
   } catch (error) {
@@ -396,9 +425,10 @@ async function handleSave() {
   const url = $('s-url').value.trim();
   const currentPassword = $('s-old').value.trim();
   const password = $('s-pass').value.trim();
-  const capacity = Number($('s-cap').value);
+  const capacity = capacityValue('s');
+  if ($('s-cap').value === 'custom' && !$('s-cap-custom').reportValidity()) return;
   if (url && !okUrl(url)) return alert('Reward link must start with http:// or https://');
-  if (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 1000000) return alert('Capacity must be a whole number from 1 to 1,000,000.');
+  if (capacity !== 'unlimited' && (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 1000000)) return alert('Capacity must be a whole number from 1 to 1,000,000.');
   if (password && (password.length < 3 || password.length > 8)) return alert('New password must be 3-8 characters.');
   if (password && !currentPassword) return alert('Enter your current password to set a new one.');
 
