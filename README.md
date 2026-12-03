@@ -11,6 +11,12 @@ This app uses a Vercel serverless function (`api/giveaways.js`) to access JSONBi
 
 For local development with Vercel CLI, copy `.env.example` to `.env.local`, fill in your values locally, and run `vercel dev`. `.env.local` is ignored by Git.
 
+## Winner capacity
+
+Choose 10, 20, 50, 100, a custom whole number from 1 to 1,000,000, or Unlimited. The admin dashboard allows changing the capacity; a finite capacity cannot be lower than the number of existing winners unless a reward-link or password change resets the statistics.
+
+Run the capacity tests with `node --test tests/capacity.test.js` (Node.js 18 or newer). The tests mock JSONBin and do not touch production data.
+
 ## Google indexing
 
 After deployment, add `https://passdrops.vercel.app/` as a URL-prefix property in Google Search Console, verify ownership, submit `https://passdrops.vercel.app/sitemap.xml`, and use URL Inspection to request indexing for the homepage. Metadata helps describe the page, but Google decides whether and when to index it. If the production domain changes, update the canonical URL, `robots.txt`, and `sitemap.xml` too.
