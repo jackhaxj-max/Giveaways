@@ -15,7 +15,11 @@ For local development with Vercel CLI, copy `.env.example` to `.env.local`, fill
 
 Choose 10, 20, 50, 100, a custom whole number from 1 to 1,000,000, or Unlimited. The admin dashboard allows changing the capacity; a finite capacity cannot be lower than the number of existing winners unless a reward-link or password change resets the statistics.
 
-Run the capacity tests with `node --test tests/capacity.test.js` (Node.js 18 or newer). The tests mock JSONBin and do not touch production data.
+## Link expiry
+
+Choose a preset from 1 to 10 days, a custom whole number from 1 to 36,500 days, or Unlimited (no time-based expiry). An unlimited link can still stop accepting winners when its winner capacity is reached. Changing the expiry in admin settings starts the new period from the time of the change and keeps existing statistics; saving without changing the period leaves the existing expiry date intact. Restarting renews a finite period, while an unlimited link remains unlimited. Previously expired giveaways can be removed automatically 30 days after expiry when another giveaway is created.
+
+Run the tests with `node --test tests/*.test.js` (Node.js 18 or newer). The tests mock JSONBin and do not touch production data.
 
 ## Google indexing
 
