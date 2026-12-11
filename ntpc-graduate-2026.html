@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTPC Graduate 2026 — Prediction Paper (Dec 23–30)</title>
+<meta name="description" content="Topic-wise NTPC Graduate 2026 prediction practice: Maths, Reasoning, General Awareness. Every topic, every subtopic, instant feedback with explanations, night mode and progress bars.">
+<style>
+:root{
+  --bg:#f3f5fb; --bg2:#e9edf7; --card:#ffffff; --card2:#f6f8ff; --text:#171b2b; --muted:#5d657d;
+  --border:#dde3f0; --accent:#4f46e5; --accent2:#7c3aed; --chip:#eceeff; --chip-t:#3730a3;
+  --green:#15803d; --green-bg:#dcfce7; --red:#b91c1c; --red-bg:#fee2e2; --amber:#b45309; --amber-bg:#fef3c7;
+  --shadow:0 6px 24px rgba(30,35,80,.08); --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0d1020; --bg2:#12162b; --card:#171b31; --card2:#1d2240; --text:#e9ebf7; --muted:#9aa3c7;
+  --border:#2a3054; --accent:#818cf8; --accent2:#a78bfa; --chip:#232a4d; --chip-t:#c7d2fe;
+  --green:#4ade80; --green-bg:#052e16; --red:#f87171; --red-bg:#450a0a; --amber:#fbbf24; --amber-bg:#451a03;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top-in{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{font-size:26px}
+h1{font-size:18px;margin:0;line-height:1.25}
+.sub{font-size:12.5px;color:var(--muted);margin:1px 0 0}
+.spacer{flex:1}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-weight:700}
+.btn.ghost{background:transparent}
+.hero{margin:16px 0 12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.hero h2{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar>.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .4s}
+.bar.green>.fill{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12px;color:var(--muted)}
+.subj-bars{display:grid;gap:8px;margin-top:10px}
+.subj-row{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:13px}
+.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-weight:600}
+.tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type="search"],select{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 11px;font-size:14px}
+input[type="search"]{flex:1;min-width:160px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--chip-t);border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
+.chip small{opacity:.85}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+.qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.tag{background:var(--chip);color:var(--chip-t);border-radius:999px;padding:2px 8px;font-size:11.5px}
+.tag.high{background:var(--amber-bg);color:var(--amber)}
+.star{margin-left:auto;background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.star.on{color:#f59e0b}
+.qtext{font-size:16px;font-weight:600;margin:8px 0 10px}
+.opts{display:grid;gap:8px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:1.5px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14.5px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:hover{border-color:var(--accent)}
+.opt .k{font-weight:800;color:var(--accent);min-width:20px}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--text)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--text)}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{margin-top:10px;border-left:4px solid var(--green);background:var(--card2);border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px}
+.explain.bad{border-left-color:var(--red)}
+.explain b{color:var(--green)}
+.explain.bad b{color:var(--red)}
+.notes{background:var(--card2);border:1px dashed var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.notes b{color:var(--accent)}
+.timer{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;text-align:center;letter-spacing:1px}
+.timer.warn{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:7px 8px;text-align:left}
+th{background:var(--card2)}
+footer{border-top:1px solid var(--border);padding:18px 14px;text-align:center;color:var(--muted);font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.scoregrid{grid-template-columns:repeat(4,1fr)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">🚆</div>
+    <div>
+      <h1>NTPC Graduate 2026</h1>
+      <p class="sub">Prediction Paper • Expected Dec 23–30 • CBT-1 pattern</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="themeBtn" aria-label="Toggle night mode">🌙 Night</button>
+    <button class="btn ghost" id="resetBtn" aria-label="Reset progress">↺ Reset</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h2>🎯 NTPC Graduate 2026 — Prediction Paper</h2>
+    <p>Built from your Drive PYQ books (Maths • Reasoning • GA chapterwise) + RRB CBT-1/CBT-2 pattern + ALP overlap. Practice <b>topic-wise → subtopic (type-wise)</b>, click an option for instant correct/wrong + explanation.</p>
+    <div class="pills">
+      <span class="pill">CBT-1: 100 Q • 90 min • −1/3</span>
+      <span class="pill">GA 40 • Maths 30 • Reasoning 30</span>
+      <span class="pill">CBT-2: 120 Q • 50/35/35</span>
+      <span class="pill">ALP overlap included</span>
+    </div>
+  </div>
+
+  <section class="card" id="dashboard" aria-label="Progress dashboard">
+    <h3>📈 Your progress</h3>
+    <div class="bar" role="progressbar" aria-label="Overall progress"><div class="fill" id="overallFill"></div></div>
+    <div class="muted" id="overallText" style="margin-top:6px">0% complete</div>
+    <div class="stats">
+      <div class="stat"><b id="stAtt">0</b><span>Attempted</span></div>
+      <div class="stat"><b id="stCor">0</b><span>Correct</span></div>
+      <div class="stat"><b id="stWro">0</b><span>Wrong</span></div>
+      <div class="stat"><b id="stAcc">—</b><span>Accuracy</span></div>
+      <div class="stat"><b id="stScore">0</b><span>Score (−1/3)</span></div>
+    </div>
+    <div class="subj-bars" id="subjBars"></div>
+  </section>
+
+  <nav class="tabs" aria-label="Views">
+    <button class="tab on" data-view="practice">📚 Topic-wise Practice</button>
+    <button class="tab" data-view="mock">🎯 Prediction Mock (100 Q)</button>
+    <button class="tab" data-view="analysis">📊 PYQ Analysis &amp; Plan</button>
+  </nav>
+
+  <!-- PRACTICE -->
+  <section id="view-practice">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="🔍 Search questions, topics, types… (e.g. x+1/x, HCF, syllogism)">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All questions</option>
+        <option value="left">Not attempted</option>
+        <option value="wrong">Wrong only</option>
+        <option value="star">⭐ Starred</option>
+      </select>
+    </div>
+    <div class="muted">1️⃣ Pick a <b>subject</b> → 2️⃣ Pick a <b>topic</b> → 3️⃣ Pick a <b>subtopic / type</b> → answer. Click an option: ✅ correct / ❌ wrong + explanation below.</div>
+    <div class="chips" id="subjChips"></div>
+    <div class="chips" id="topicChips"></div>
+    <div class="notes" id="topicNotes" hidden></div>
+    <div class="chips" id="subChips"></div>
+    <div class="muted" id="qCount"></div>
+    <div id="qList"></div>
+  </section>
+
+  <!-- MOCK -->
+  <section id="view-mock" hidden>
+    <div class="card">
+      <h3>🎯 Prediction Mock — CBT-1 pattern</h3>
+      <p class="muted">100 questions sampled from this bank: <b>GA 40 • Maths 30 • Reasoning 30</b>, 90 minutes, +1 / −1/3. No instant answers here — submit to see your scorecard + full review with explanations. This mirrors the expected <b>Dec 23–30</b> paper.</p>
+      <div class="timer" id="timer">90:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+        <button class="btn primary" id="startMock">▶ Start mock (100 Q)</button>
+        <button class="btn" id="submitMock" hidden>Submit &amp; see score</button>
+      </div>
+      <div class="muted" id="mockMeta" style="text-align:center;margin-top:8px"></div>
+    </div>
+    <div id="mockList"></div>
+    <div class="card" id="mockScore" hidden></div>
+  </section>
+
+  <!-- ANALYSIS -->
+  <section id="view-analysis" hidden>
+    <div class="card">
+      <h3>📊 What your Drive PYQs say (chapterwise Q-counts)</h3>
+      <p class="muted">From <i>RRB_NTPC_2025_Graduate_Level_{Maths,Reasoning,General_Awareness}_Complete_PYQ_Book</i> in your <b>ntpc</b> folder (21 files: 3 chapterwise books + 10 full papers + CBT-2/answer-key compilations).</p>
+      <table>
+        <tr><th>Subject</th><th>Highest-yield topics (PYQ count)</th><th>Dec 23–30 focus</th></tr>
+        <tr><td><b>Maths</b> (30 Q)</td><td>Simplification 76 • Algebra 75 • Profit &amp; Loss 58 • Mensuration 58 • Ratio 55 • Statistics 49 • Distance 48 • Average 46 • Percentage 42 • Geometry 38</td><td>⭐ BODMAS, x+1/x models, HCF-LCM, % successive change</td></tr>
+        <tr><td><b>Reasoning</b> (30 Q)</td><td>Coding-Decoding 114 • Analogy 79 • Puzzle 68 • Seating 50 • Blood/Classification/Mix/Number-Series/Syllogism 48 each</td><td>⭐ Coding, analogy triples, puzzles, series</td></tr>
+        <tr><td><b>GA</b> (40 Q)</td><td>Current Affairs 181 • History 156 • Polity 143 • Computer 97 • Geography 89 • Economics 69 • Static GK 63</td><td>⭐ Last-6-months CA, Articles, Computer basics</td></tr>
+      </table>
+      <p class="muted">Web cross-check: CBT-1 = 100 Q / 90 min (40/30/30), −1/3; CBT-2 = 120 Q (50/35/35). ALP CBT-1 (75 Q) + CBT-2 Part A (100 Q) share the same Maths/Reasoning/General Science spine — so ALP-type questions here double as NTPC practice.</p>
+    </div>
+    <div class="card">
+      <h3>🗓️ 12-day plan to Dec 23–30 (prediction)</h3>
+      <table>
+        <tr><th>Days</th><th>Do daily</th></tr>
+        <tr><td>1–3</td><td>Maths: Simplification + Algebra (x+1/x) + HCF-LCM — 30 Q/day from this file</td></tr>
+        <tr><td>4–6</td><td>Reasoning: Coding-Decoding + Analogy + Puzzles/Seating — 30 Q/day</td></tr>
+        <tr><td>7–9</td><td>GA: History + Polity + Computer + Current Affairs (2025–26) — 40 Q/day</td></tr>
+        <tr><td>10–11</td><td>Full Prediction Mock (100 Q, 90 min) + review every wrong answer</td></tr>
+        <tr><td>12</td><td>Only ⭐ starred + wrong questions. Light revision, early sleep.</td></tr>
+      </table>
+      <p class="muted">⚠️ Prediction, not a leak: based on 2025 PYQ trends + CEN pattern. Revise current affairs of <b>Dec 2026</b> separately before the exam — CA is the fastest-changing section.</p>
+    </div>
+  </section>
+
+  <footer>NTPC Graduate 2026 • Prediction Paper • Dec 23–30 • Practice questions are original prediction items modelled on your Drive PYQ types (not verbatim copies). Progress auto-saves on this device.</footer>
+</div>
+
+<script>
+const DATA = [
+// ===== MATHS (30 Q in CBT-1) =====
+{s:"Maths",t:"Number System",st:"Divisibility rules",q:"If a 7-digit number 63241A8 is divisible by 4, what is the minimum value of A?",o:["1","3","0","5"],a:2,e:"Divisibility by 4 depends on the last 2 digits: A8. Multiples of 4 ending in 8 are 08, 28, 48, 68, 88 → A = 0, 2, 4, 6, 8. Minimum is 0.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Number System",st:"Divisibility rules",q:"What value must be assigned to A so that the 8-digit number 493A9132 is divisible by 9?",o:["5","9","7","2"],a:0,e:"Sum of digits = 4+9+3+A+9+1+3+2 = 31+A. For divisibility by 9 the sum must be a multiple of 9: 36 → A = 5.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Number System",st:"Digit manipulation",q:"If 1 is added to each odd digit and 2 is subtracted from each even digit in 8263451, how many digits appear more than once in the new number?",o:["3","4","1","2"],a:0,e:"8→6, 2→0, 6→4, 3→4, 4→2, 5→6, 1→2 gives 6044262. Digits 6, 4 and 2 each appear twice → 3 digits repeat.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Number System",st:"Ascending / descending order",q:"Each digit of 52697148 is arranged in descending order. What is the product of the digit 3rd from the left and the digit 2nd from the right?",o:["14","12","16","28"],a:0,e:"Descending order: 9 8 7 6 5 4 2 1. 3rd from left = 7, 2nd from right = 2. Product = 7 × 2 = 14.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Number System",st:"Consecutive numbers",q:"The sum of the squares of two consecutive odd natural numbers is 5002. What is the sum of the numbers?",o:["112","100","96","110"],a:1,e:"Let numbers be n and n+2: n² + (n+2)² = 5002 → 2n²+4n+4 = 5002 → n²+2n−2499 = 0 → (n+51)(n−49) = 0 → n = 49. Numbers 49 and 51, sum = 100.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"BODMAS with negatives",q:"Evaluate: (−9) − (−56) ÷ (−14) + (−3) × 7",o:["−37","−36","−34","−33"],a:2,e:"BODMAS: (−56)÷(−14) = 4 and (−3)×7 = −21. So −9 − 4 − 21 = −34.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"Interchange of signs",q:"If + and − are interchanged and × and ÷ are interchanged, what comes in place of ? in: 25 ÷ 2 + 12 × 4 − 7 = ? + 13",o:["41","43","39","45"],a:0,e:"After interchange: 25 × 2 − 12 ÷ 4 + 7 = ? + 13 → 50 − 3 + 7 = 54 = ? + 13 → ? = 41.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"Salary–savings word problems",q:"Rupesh earns ₹18,000/month. He spends ₹5,500 on rent and ₹1,500 on bills; the rest is monthly savings. In his birthday month he spends the whole saving. What are his savings in a year?",o:["₹99,000","₹1,32,000","₹1,10,000","₹1,21,000"],a:3,e:"Monthly saving = 18000 − 5500 − 1500 = ₹11,000. Only 11 months saved: 11 × 11000 = ₹1,21,000.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"Direct / inverse proportion",q:"x is inversely proportional to y. If y = 30 when x = 28, what is x when y = 20?",o:["33","42","52","38"],a:1,e:"Inverse proportion means xy = constant = 28 × 30 = 840. When y = 20, x = 840 ÷ 20 = 42.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"Fractions",q:"Simplify: (3/5) ÷ (9/10) × (2/3)",o:["4/9","2/3","5/9","1/2"],a:0,e:"(3/5) × (10/9) × (2/3) = 60/135 = 4/9.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simplification",st:"BODMAS basics",q:"Evaluate: 16 + 18 ÷ 6 − 3 × 4",o:["6","9","10","7"],a:3,e:"Division and multiplication first: 18÷6 = 3, 3×4 = 12. Then 16 + 3 − 12 = 7.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"HCF & LCM",st:"HCF basics",q:"What is the HCF of 144 and 180?",o:["36","18","12","72"],a:0,e:"144 = 2⁴ × 3² and 180 = 2² × 3² × 5. HCF takes lowest powers: 2² × 3² = 36.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"HCF & LCM",st:"LCM basics",q:"What is the LCM of 12, 15 and 20?",o:["60","30","120","45"],a:0,e:"12 = 2²×3, 15 = 3×5, 20 = 2²×5. LCM takes highest powers: 2² × 3 × 5 = 60.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"HCF & LCM",st:"Same remainder (difference method)",q:"When 7516, 7635 and 7992 are divided by the greatest number x, the remainder in each case is the same. What is x?",o:["119","17","7","238"],a:0,e:"Differences: 7635−7516 = 119, 7992−7635 = 357, 7992−7516 = 476. x = HCF(119, 357, 476) = 119 (since 119 = 7×17 divides all three).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"HCF & LCM",st:"HCF × LCM relation",q:"The HCF of two numbers is 12 and their LCM is 180. If one number is 36, what is the other number?",o:["60","45","72","90"],a:0,e:"For two numbers, HCF × LCM = product. Other = (12 × 180) ÷ 36 = 2160 ÷ 36 = 60.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Percentage",st:"Successive percentage change",q:"A price rises by 20% and then falls by 10%. What is the net change?",o:["+8%","+10%","−8%","+2%"],a:0,e:"Multiply factors: 1.20 × 0.90 = 1.08 → net increase of 8%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Percentage",st:"Population / literacy %",q:"A district has 3,84,000 people, half male. 69% are literate and 53% of males are literate. What percentage of females are literate?",o:["84%","87%","85%","82%"],a:2,e:"Total literate = 0.69 × 384000 = 2,64,960. Male literate = 0.53 × 192000 = 1,01,760. Female literate = 1,63,200 out of 1,92,000 = 85%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Percentage",st:"Consumption–expenditure",q:"Petrol price rises by 90%. By what percent must consumption be cut so that expenditure rises by only 33%?",o:["30%","25%","35%","40%"],a:0,e:"New price factor 1.90, new expenditure factor 1.33. New consumption = 1.33 ÷ 1.90 = 0.70 → cut of 30%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Percentage",st:"Successive percentage change",q:"Fuel price falls by 15%, then 40%, then 60%, then rises by 45%. Net change vs original price?",o:["Decreases by 70.42%","Increases by 73.26%","Decreases by 76.46%","Increases by 68.39%"],a:0,e:"0.85 × 0.60 × 0.40 × 1.45 = 0.2958 → price is 29.58% of original → decrease of 70.42%.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Percentage",st:"Population growth",q:"A town of 50,000 grows by 10% in one year and falls by 5% the next. What is the population now?",o:["52,250","52,500","52,000","53,000"],a:0,e:"50000 × 1.10 × 0.95 = 52,250.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Ratio & Proportion",st:"Direct proportion",q:"y is directly proportional to x. If y = 12 when x = 8, what is y when x = 15?",o:["22.5","20","25","18"],a:0,e:"y = (12/8)x = 1.5x. When x = 15, y = 22.5.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Ratio & Proportion",st:"Division in a ratio",q:"₹1,400 is divided between two people in the ratio 3 : 4. What is the larger share?",o:["₹800","₹600","₹700","₹900"],a:0,e:"Total parts = 7. Larger share = (4/7) × 1400 = ₹800.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Ratio & Proportion",st:"Age ratio",q:"The present ages of two brothers are in the ratio 4 : 5 and their sum is 54 years. What is the younger brother's age?",o:["24 years","30 years","27 years","20 years"],a:0,e:"Younger = (4/9) × 54 = 24 years.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Ratio & Proportion",st:"Inverse proportion (work)",q:"12 men can finish a work in 10 days. In how many days can 15 men finish it?",o:["8 days","12 days","6 days","9 days"],a:0,e:"Total work = 12 × 10 = 120 man-days. Days = 120 ÷ 15 = 8.",d:"Medium",tag:"ALP 2025 pattern"},
+{s:"Maths",t:"Average",st:"Average of numbers",q:"What is the average of 6, 7, 10, 12, 13, 4, 8 and 12?",o:["9","8","10","11"],a:0,e:"Sum = 72. Average = 72 ÷ 8 = 9.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Average",st:"Replacement average",q:"The average of 10 numbers is 45. If 60 is replaced by 40, what is the new average?",o:["43","44","42","45"],a:0,e:"Total falls by 20: 450 − 20 = 430. New average = 430 ÷ 10 = 43.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Average",st:"Mean deviation",q:"What is the mean deviation of 6, 7, 10, 12, 13, 4, 8, 12 about their mean?",o:["2.25","2.75","2","2.5"],a:1,e:"Mean = 9. Absolute deviations: 3, 2, 1, 3, 4, 5, 1, 3 (sum 22). Mean deviation = 22 ÷ 8 = 2.75.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Average",st:"Average speed",q:"A car runs at 60 km/h for 1 hour and 40 km/h for the next hour. What is its average speed?",o:["50 km/h","48 km/h","52 km/h","45 km/h"],a:0,e:"Total distance = 60 + 40 = 100 km in 2 hours → average speed = 50 km/h.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Profit & Loss",st:"SP per dozen / hundred",q:"400 apples are bought at ₹1,220 per hundred and sold at a total profit of ₹920. What is the selling price per dozen?",o:["₹174","₹184","₹164","₹189"],a:0,e:"Cost = 4 × 1220 = ₹4,880. Selling price = 4880 + 920 = ₹5,800 for 400 apples. Per dozen = 5800 × 12 ÷ 400 = ₹174.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Profit & Loss",st:"Dishonest dealer (false weight)",q:"A shopkeeper sells at cost price but his weight is 20% less than written. What is his profit percent?",o:["25%","20%","30%","22%"],a:0,e:"He gives 80 g for every 100 g charged. Profit = 20 on cost of 80 → 20/80 × 100 = 25%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Profit & Loss",st:"Profit percent",q:"An article bought for ₹800 is sold for ₹920. What is the profit percent?",o:["15%","12%","18%","20%"],a:0,e:"Profit = 120. Profit % = 120/800 × 100 = 15%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Profit & Loss",st:"Cost price from SP",q:"An article sold for ₹450 at a loss of 10%. What was its cost price?",o:["₹500","₹495","₹450","₹550"],a:0,e:"SP = 90% of CP → CP = 450 ÷ 0.90 = ₹500.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Profit & Loss",st:"Marked price & discount link",q:"An article is marked at ₹1,200, sold after a 10% discount at a profit of 20%. What is the cost price?",o:["₹900","₹960","₹1,000","₹1,080"],a:0,e:"SP = 1200 × 0.90 = ₹1,080. CP = 1080 ÷ 1.20 = ₹900.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simple Interest",st:"SI formula",q:"What is the simple interest on ₹5,000 at 8% per annum for 3 years?",o:["₹1,200","₹1,000","₹1,500","₹900"],a:0,e:"SI = PRT/100 = 5000 × 8 × 3 ÷ 100 = ₹1,200.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simple Interest",st:"Principal from SI",q:"A sum earns ₹360 as simple interest in 3 years at 4% per annum. What is the principal?",o:["₹3,000","₹3,600","₹2,400","₹3,200"],a:0,e:"360 = P × 4 × 3 ÷ 100 → P = 36000 ÷ 12 = ₹3,000.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simple Interest",st:"Rate from difference",q:"Keshav invests ₹5,400 and Tushar ₹10,200 at the same SI rate. In 3 years Tushar gets ₹360 more interest. What is the rate?",o:["2.5%","1.5%","3.5%","4.5%"],a:0,e:"Difference in principal = 4,800. 360 = 4800 × R × 3 ÷ 100 → R = 36000 ÷ 14400 = 2.5%.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Simple Interest",st:"Amount from principal",q:"A sum amounts to ₹6,600 in 2 years at 10% simple interest. What is the principal?",o:["₹5,500","₹6,000","₹5,000","₹6,600"],a:0,e:"Amount = P(1 + 10×2/100) = 1.2P → P = 6600 ÷ 1.2 = ₹5,500.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Compound Interest",st:"CI formula",q:"What is the compound interest on ₹10,000 at 10% per annum for 2 years?",o:["₹2,100","₹2,000","₹2,200","₹1,000"],a:0,e:"Amount = 10000 × 1.1² = ₹12,100. CI = 12100 − 10000 = ₹2,100.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Compound Interest",st:"CI − SI difference",q:"What is the difference between CI and SI on ₹4,000 at 5% per annum for 2 years?",o:["₹10","₹20","₹5","₹40"],a:0,e:"For 2 years, CI − SI = P × (R/100)² = 4000 × 0.05² = ₹10.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Compound Interest",st:"Two-investment equal amount",q:"₹1,407 is split between two sons at 10% CI. One's amount after n years equals the other's after n+1 years. What did the second son get?",o:["₹670","₹737","₹520","₹837"],a:0,e:"P₁(1.1)ⁿ = P₂(1.1)ⁿ⁺¹ → P₁ : P₂ = 11 : 10. Total 21 parts: 1407 ÷ 21 = 67. Second share = 10 × 67 = ₹670.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Compound Interest",st:"Amount after n years",q:"What is the amount on ₹1,000 at 10% compound interest for 3 years?",o:["₹1,331","₹1,300","₹1,210","₹1,100"],a:0,e:"1000 × 1.1³ = 1000 × 1.331 = ₹1,331.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Discount",st:"Discount percent",q:"An article marked at ₹2,000 is sold for ₹1,700. What is the discount percent?",o:["15%","10%","20%","25%"],a:0,e:"Discount = 300. Percent = 300/2000 × 100 = 15%.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Discount",st:"Marked price from SP",q:"After a 15% discount an article sells for ₹850. What is its marked price?",o:["₹1,000","₹975","₹1,025","₹1,100"],a:0,e:"SP = 85% of MP → MP = 850 ÷ 0.85 = ₹1,000.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Discount",st:"Successive discounts",q:"Two successive discounts of 10% and 10% are given. What is the single equivalent discount?",o:["19%","20%","21%","18%"],a:0,e:"Net factor = 0.90 × 0.90 = 0.81 → discount = 19%.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Partnership",st:"Profit sharing ratio",q:"Two partners invest in the ratio 3 : 4 and earn a profit of ₹2,100. What is the first partner's share?",o:["₹900","₹1,200","₹1,050","₹700"],a:0,e:"Total parts = 7. First share = (3/7) × 2100 = ₹900.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Partnership",st:"Investment × time ratio",q:"A invests ₹5,000 for 12 months and B invests ₹8,000 for 9 months. What is their profit ratio?",o:["5 : 6","5 : 8","3 : 4","2 : 3"],a:0,e:"Profit ratio = (5000×12) : (8000×9) = 60000 : 72000 = 5 : 6.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Partnership",st:"Three-way profit share",q:"A profit of ₹7,700 is shared in the ratio 2 : 3 : 6. What is the middle share?",o:["₹2,100","₹1,400","₹4,200","₹1,800"],a:0,e:"Total parts = 11 → each part = ₹700. Middle share = 3 × 700 = ₹2,100.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Time & Work",st:"Together time",q:"A can do a work in 20 days and B in 30 days. In how many days can they do it together?",o:["12 days","15 days","10 days","25 days"],a:0,e:"Combined rate = 1/20 + 1/30 = 5/60 = 1/12 → 12 days.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Time & Work",st:"Alternate / every-third-day help",q:"Parth (40 days), Rizwan (60 days) and Sangeeta (80 days) do a work. Parth works daily; Rizwan and Sangeeta help him every 3rd day. In how many days is the work done?",o:["28.8 days","30 days","27 days","32 days"],a:0,e:"In each 3-day block: Parth 3/40 + Rizwan 1/60 + Sangeeta 1/80 = (18+4+3)/240 = 25/240 of work. Blocks needed = 240/25 = 9.6 → days = 9.6 × 3 = 28.8 days.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Time & Work",st:"Man-days",q:"12 men finish a work in 8 days. In how many days will 16 men finish it?",o:["6 days","8 days","4 days","12 days"],a:0,e:"Total work = 96 man-days. Days = 96 ÷ 16 = 6.",d:"Medium",tag:"ALP 2025 pattern"},
+{s:"Maths",t:"Time & Work",st:"One alone from together",q:"A and B together finish a work in 12 days. A alone takes 20 days. In how many days can B do it alone?",o:["30 days","24 days","36 days","15 days"],a:0,e:"B's rate = 1/12 − 1/20 = (5−3)/60 = 2/60 = 1/30 → 30 days.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Pipe & Cistern",st:"Inlet + outlet",q:"Pipe A fills a tank in 6 hours and pipe B empties it in 8 hours. With both open, in how many hours will the tank fill?",o:["24 hours","12 hours","48 hours","18 hours"],a:0,e:"Net rate = 1/6 − 1/8 = (4−3)/24 = 1/24 → 24 hours.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Pipe & Cistern",st:"Two inlets",q:"Two pipes fill a tank in 10 hours and 15 hours respectively. Together they fill it in?",o:["6 hours","7.5 hours","5 hours","12 hours"],a:0,e:"Rate = 1/10 + 1/15 = (3+2)/30 = 1/6 → 6 hours.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Pipe & Cistern",st:"Leak",q:"An inlet fills a tank in 4 hours but a leak empties the full tank in 12 hours. With both active, the tank fills in?",o:["6 hours","8 hours","3 hours","12 hours"],a:0,e:"Net rate = 1/4 − 1/12 = (3−1)/12 = 1/6 → 6 hours.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Distance, Speed & Time",st:"Unit conversion",q:"A train runs at 72 km/h. What is its speed in m/s?",o:["20 m/s","18 m/s","24 m/s","36 m/s"],a:0,e:"Multiply by 5/18: 72 × 5/18 = 20 m/s.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Distance, Speed & Time",st:"Boat & stream",q:"A boat's speed in still water is 14 km/h. It goes 28 km downstream in 1 hour 45 minutes. What is the stream's speed?",o:["2 km/h","4 km/h","6 km/h","16 km/h"],a:0,e:"Downstream speed = 28 ÷ 1.75 = 16 km/h. Stream = 16 − 14 = 2 km/h.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Distance, Speed & Time",st:"Speed formula",q:"A bus runs at 90 km/h for 2 hours. What distance does it cover?",o:["180 km","160 km","200 km","150 km"],a:0,e:"Distance = speed × time = 90 × 2 = 180 km.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Distance, Speed & Time",st:"Upstream time",q:"A boat's speed is 18 km/h and the stream is 6 km/h. How long does the boat take to go 36 km upstream?",o:["3 hours","2 hours","4 hours","6 hours"],a:0,e:"Upstream speed = 18 − 6 = 12 km/h. Time = 36 ÷ 12 = 3 hours.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"x + 1/x models",q:"If x + 1/x = 3, what is the value of x² + 1/x²?",o:["7","11","9","5"],a:0,e:"Square both sides: x² + 1/x² + 2 = 9 → x² + 1/x² = 9 − 2 = 7.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"x + 1/x models",q:"If x + 1/x = 4, what is the value of x³ + 1/x³?",o:["52","64","40","76"],a:0,e:"Use a³ + b³ = (a+b)³ − 3ab(a+b): 4³ − 3×1×4 = 64 − 12 = 52.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"x + 1/x models",q:"If x − 1/x = 3, what is the value of x² + 1/x²?",o:["11","7","9","13"],a:0,e:"Square: x² + 1/x² − 2 = 9 → x² + 1/x² = 9 + 2 = 11. (Note: with minus sign, add 2.)",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"Identity: x + y + z = 0",q:"If x + y + z = 0, what is the value of x³ + y³ + z³?",o:["3xyz","0","xyz","x² + y² + z²"],a:0,e:"Standard identity: if x+y+z = 0 then x³+y³+z³ = 3xyz.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"Quadratic factorisation",q:"What are the roots of x² − 5x + 6 = 0?",o:["2 and 3","−2 and −3","1 and 6","−1 and −6"],a:0,e:"Factor: (x−2)(x−3) = 0 → x = 2 or x = 3.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Algebra",st:"Linear equations",q:"Solve for x: 2x + 3 = 11",o:["4","5","3","6"],a:0,e:"2x = 11 − 3 = 8 → x = 4.",d:"Medium",tag:"ALP 2025 pattern"},
+{s:"Maths",t:"Geometry & Coordinate Geometry",st:"Triangle sides (cosine rule)",q:"Two sides of a triangle are 7 cm and 8 cm with 60° between them. What is the third side?",o:["√57 cm","8 cm","9 cm","7 cm"],a:0,e:"Cosine rule: c² = 7² + 8² − 2×7×8×cos60° = 49 + 64 − 56 = 57 → c = √57 cm.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Geometry & Coordinate Geometry",st:"Angle properties",q:"Two angles of a triangle are 60° and 70°. What is the third angle?",o:["50°","60°","40°","30°"],a:0,e:"Angle sum of a triangle = 180°. Third angle = 180 − 60 − 70 = 50°.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Geometry & Coordinate Geometry",st:"Distance formula",q:"What is the distance between (0, 0) and (3, 4)?",o:["5 units","7 units","25 units","6 units"],a:0,e:"Distance = √(3² + 4²) = √25 = 5 units.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Geometry & Coordinate Geometry",st:"Midpoint formula",q:"What is the midpoint of (2, 3) and (6, 7)?",o:["(4, 5)","(3, 5)","(4, 6)","(5, 4)"],a:0,e:"Midpoint = ((2+6)/2, (3+7)/2) = (4, 5).",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Mensuration",st:"Rhombus area",q:"The diagonals of a rhombus are 15 cm and 24 cm. What is its area?",o:["180 cm²","160 cm²","360 cm²","90 cm²"],a:0,e:"Area of rhombus = (d₁ × d₂) ÷ 2 = 15 × 24 ÷ 2 = 180 cm².",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Mensuration",st:"Cone curved surface area",q:"A cone has height 10 cm and base radius 24 cm. What is its curved surface area?",o:["624π cm²","640π cm²","620π cm²","580π cm²"],a:0,e:"Slant height l = √(10² + 24²) = 26 cm. CSA = πrl = π × 24 × 26 = 624π cm².",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Mensuration",st:"Cylinder volume",q:"A cylinder has radius 7 cm and height 10 cm. What is its volume?",o:["490π cm³","440π cm³","540π cm³","700π cm³"],a:0,e:"Volume = πr²h = π × 49 × 10 = 490π cm³.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Mensuration",st:"Cuboid volume",q:"What is the volume of a cuboid 5 cm × 4 cm × 3 cm?",o:["60 cm³","47 cm³","35 cm³","120 cm³"],a:0,e:"Volume = l × b × h = 5 × 4 × 3 = 60 cm³.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Mensuration",st:"Circle circumference",q:"What is the circumference of a circle of radius 14 cm?",o:["88 cm","44 cm","176 cm","66 cm"],a:0,e:"Circumference = 2πr = 2 × (22/7) × 14 = 88 cm.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Trigonometry",st:"Standard values & identities",q:"What is the value of tan 15° + cot 15°?",o:["4","2","6","8"],a:0,e:"tan15° = 2−√3 and cot15° = 2+√3. Sum = 4.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Trigonometry",st:"Standard values & identities",q:"What is the value of sin 30° + cos 60°?",o:["1","0","0.5","2"],a:0,e:"sin30° = 1/2 and cos60° = 1/2. Sum = 1.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Trigonometry",st:"Standard values & identities",q:"What is the value of sin²θ + cos²θ for any θ?",o:["1","0","2","sin 2θ"],a:0,e:"Fundamental identity: sin²θ + cos²θ = 1 for all θ.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Trigonometry",st:"Standard values & identities",q:"What is the value of tan 45°?",o:["1","0","√3","1/√3"],a:0,e:"tan45° = sin45°/cos45° = (1/√2)/(1/√2) = 1.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Height & Distance",st:"Poles + wire angle",q:"Two poles of heights 20 m and 14 m are joined at the top by a wire making 30° with the horizontal. What is the wire's length?",o:["12 m","10 m","16 m","14 m"],a:0,e:"Vertical difference = 20 − 14 = 6 m. sin30° = 6/L → L = 6 ÷ 0.5 = 12 m.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Height & Distance",st:"Tower & shadow",q:"A tower 30 m tall casts a 30 m shadow. What is the sun's elevation angle?",o:["45°","30°","60°","90°"],a:0,e:"tanθ = height/shadow = 30/30 = 1 → θ = 45°.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Height & Distance",st:"Ladder (Pythagoras)",q:"A 10 m ladder reaches 8 m up a wall. How far is its foot from the wall?",o:["6 m","8 m","4 m","10 m"],a:0,e:"Pythagoras: base = √(10² − 8²) = √36 = 6 m.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Statistics",st:"Mean",q:"What is the mean of 10, 20, 30, 40 and 50?",o:["30","25","35","20"],a:0,e:"Sum = 150. Mean = 150 ÷ 5 = 30.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Statistics",st:"Median",q:"What is the median of 3, 7, 9, 12 and 15?",o:["9","7","12","10"],a:0,e:"Already in order; middle (3rd) value = 9.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Statistics",st:"Mode",q:"What is the mode of 2, 3, 3, 5, 7, 3?",o:["3","5","2","7"],a:0,e:"Mode is the most frequent value: 3 appears three times.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Maths",t:"Statistics",st:"Mean of series",q:"What is the mean of the first 10 natural numbers?",o:["5.5","5","6","10"],a:0,e:"Sum 1 to 10 = 55. Mean = 55 ÷ 10 = 5.5. (Shortcut: (1+10)/2 = 5.5.)",d:"Medium",tag:"NTPC 2025 pattern"},
+// ===== REASONING (30 Q in CBT-1) =====
+{s:"Reasoning",t:"Analogy",st:"Number analogy",q:"12 is related to 86 and 17 is related to 116. What is 21 related to? (Note: the same rule applies to all numbers.)",o:["140","146","152","158"],a:0,e:"Rule: n × 6 + 14. 12×6+14 = 86, 17×6+14 = 116, so 21×6+14 = 140.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Analogy",st:"Letter analogy",q:"CAT : DBU :: DOG : ?",o:["EPH","ENH","EPG","FQI"],a:0,e:"Each letter moves +1: C→D, A→B, T→U. So D→E, O→P, G→H gives EPH.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Analogy",st:"Triple analogy (a, b, c)",q:"In the set (5, 27, 2) the third number relates the first two. Which set follows the same rule: (7, 51, 2) and (6, ?, 2)?",o:["38","36","40","34"],a:0,e:"Rule: b = a² + c. 5²+2 = 27, 7²+2 = 51, so 6²+2 = 38.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Analogy",st:"Number analogy",q:"12 is related to 66 and 24 is related to 276. What is 10 related to?",o:["45","55","90","110"],a:0,e:"Rule: n(n−1)/2. 12×11/2 = 66, 24×23/2 = 276, so 10×9/2 = 45.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Analogy",st:"Word analogy",q:"Doctor : Hospital :: Teacher : ?",o:["School","Book","Student","Class"],a:0,e:"A doctor works in a hospital; a teacher works in a school.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Analogy",st:"Word analogy",q:"Bird : Nest :: Bee : ?",o:["Hive","Honey","Flower","Wax"],a:0,e:"A bird lives in a nest; a bee lives in a hive.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Blood Relation",st:"Family tree",q:"A is B's brother. B is C's mother. What is A to C?",o:["Uncle","Father","Brother","Cousin"],a:0,e:"B is C's mother and A is B's brother → A is C's maternal uncle.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Blood Relation",st:"Family tree",q:"P is the father of Q. Q is the sister of R. R is the mother of S. What is P to S?",o:["Grandfather","Uncle","Father","Brother"],a:0,e:"P → Q and R (children) → S (R's child). P is S's grandfather.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Blood Relation",st:"Pointing to photo",q:"Pointing to a photo, Ravi said: She is the daughter of my grandfather's only son. Who is she?",o:["Sister","Mother","Aunt","Cousin"],a:0,e:"Grandfather's only son = Ravi's father. His daughter = Ravi's sister.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Blood Relation",st:"Family tree",q:"K is L's wife. L is M's son. M is N's father. What is K to N?",o:["Daughter-in-law","Daughter","Sister","Niece"],a:0,e:"M's children include L and N. L's wife K is therefore N's sister-in-law (daughter-in-law of the family).",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Classification / Odd One Out",st:"Number odd-one-out",q:"Which is the odd one out: 2, 3, 5, 9?",o:["9","5","3","2"],a:0,e:"2, 3 and 5 are prime numbers; 9 is not prime.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Classification / Odd One Out",st:"Word odd-one-out",q:"Which is the odd one out: Apple, Mango, Grape, Potato?",o:["Potato","Apple","Mango","Grape"],a:0,e:"Apple, mango and grape are fruits; potato is a vegetable.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Classification / Odd One Out",st:"Number odd-one-out",q:"Which is the odd one out: 121, 144, 169, 180?",o:["180","121","144","169"],a:0,e:"121 = 11², 144 = 12², 169 = 13² are perfect squares; 180 is not.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Classification / Odd One Out",st:"Number odd-one-out",q:"Which is the odd one out: 11, 13, 17, 21?",o:["21","17","13","11"],a:0,e:"11, 13 and 17 are prime; 21 = 3 × 7 is composite.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Classification / Odd One Out",st:"Shape odd-one-out",q:"Which is the odd one out: Triangle, Square, Circle, Rectangle?",o:["Circle","Triangle","Square","Rectangle"],a:0,e:"Triangle, square and rectangle have straight sides; a circle has none.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Letter-sum code",q:"If CAT = 24 (3+1+20), what is DOG coded as?",o:["26","24","28","22"],a:0,e:"Sum of letter positions: D(4) + O(15) + G(7) = 26.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Letter-sum code",q:"If A=1, B=2, …, Z=26, what is SUN coded as?",o:["54","52","56","50"],a:0,e:"S(19) + U(21) + N(14) = 54.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Letter shift (+n)",q:"If each letter moves +2 (A→C), how is CAT coded?",o:["ECV","DBT","ECT","FCV"],a:0,e:"C→E, A→C, T→V gives ECV.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Reverse code",q:"If MANGO is coded as OGNAM, how is APPLE coded?",o:["ELPPA","APPEL","ELPAP","PAPLE"],a:0,e:"The code is the word reversed: APPLE → ELPPA.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Number code (square)",q:"If 2 = 4 and 3 = 9, what is 5 coded as?",o:["25","10","15","30"],a:0,e:"Code = square of the number: 5² = 25.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Coding-Decoding",st:"Letter-sum code",q:"If BOOK = 43 (2+15+15+11), what is PEN coded as?",o:["35","33","37","31"],a:0,e:"P(16) + E(5) + N(14) = 35.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Data Sufficiency",st:"Statement sufficiency",q:"Is x > 10? Statement I: x + 5 > 15. Statement II: x − 2 > 8. Which statement(s) alone are sufficient?",o:["Statement I alone","Statement II alone","Both I and II","Neither I nor II"],a:0,e:"I gives x > 10 directly — sufficient alone. II gives x > 10 as well, but I alone already answers it.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Data Sufficiency",st:"Statement sufficiency",q:"Is n even? Statement I: n + 1 is odd. Statement II: 2n is even. Which alone is sufficient?",o:["Statement I alone","Statement II alone","Both I and II","Neither I nor II"],a:0,e:"If n+1 is odd, n must be even — I is sufficient. 2n is always even for any integer n, so II tells us nothing.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Data Sufficiency",st:"Statement sufficiency",q:"Is P > Q? Statement I: P = Q + 5. Statement II: Q = 10. Which alone is sufficient?",o:["Statement I alone","Statement II alone","Both I and II","Neither I nor II"],a:0,e:"P = Q + 5 means P is always greater than Q — I alone is sufficient.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Direction & Distance",st:"Turns",q:"Facing North, you turn right, then turn right again. Which direction are you facing?",o:["South","West","East","North"],a:0,e:"North → right = East → right = South.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Direction & Distance",st:"Shortest distance (Pythagoras)",q:"A man walks 3 km North then 4 km East. How far is he from the start?",o:["5 km","7 km","6 km","4 km"],a:0,e:"Shortest distance = √(3² + 4²) = √25 = 5 km (3-4-5 triangle).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Direction & Distance",st:"Turns",q:"Facing East, you turn left, then turn left again. Which direction are you facing?",o:["West","South","North","East"],a:0,e:"East → left = North → left = West.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Direction & Distance",st:"Turns",q:"Facing South, you turn left. Which direction are you facing?",o:["East","West","North","South"],a:0,e:"Facing South, your left hand points East.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mathematical Operations",st:"Symbol interchange",q:"If + means × and × means −, what is 5 + 3 × 2?",o:["13","11","15","10"],a:0,e:"Replace symbols: 5 × 3 − 2 = 15 − 2 = 13.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mathematical Operations",st:"Symbol interchange",q:"If ÷ means + and + means ÷, what is 12 ÷ 3 + 2?",o:["13.5","6","5","14"],a:0,e:"Replace symbols: 12 + 3 ÷ 2 = 12 + 1.5 = 13.5.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mathematical Operations",st:"Symbol interchange",q:"If × means ÷, what is 24 × 4?",o:["6","96","28","20"],a:0,e:"24 ÷ 4 = 6.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mix Series",st:"Number + letter mix",q:"Complete the series: A, 2, B, 4, C, 6, D, ?",o:["8","7","9","6"],a:0,e:"Letters A, B, C, D… and even numbers 2, 4, 6, 8… alternate. Next number is 8.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mix Series",st:"Number + letter mix",q:"Complete the series: 2, A, 4, B, 6, C, 8, ?",o:["D","C","E","B"],a:0,e:"Even numbers 2, 4, 6, 8… alternate with letters A, B, C, D… Next letter is D.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Mix Series",st:"Letter + number mix",q:"Complete the series: Z, 26, Y, 25, X, ?",o:["24","23","25","22"],a:0,e:"Letters go backward Z, Y, X… and numbers 26, 25, 24… Next number is 24.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Number Series / Missing Number",st:"Multiply series",q:"Complete the series: 2, 4, 8, 16, ?",o:["32","24","20","64"],a:0,e:"Each term doubles: 16 × 2 = 32.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Number Series / Missing Number",st:"Multiply series",q:"Complete the series: 5, 10, 20, 40, ?",o:["80","60","50","100"],a:0,e:"Each term doubles: 40 × 2 = 80.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Number Series / Missing Number",st:"Square series",q:"Complete the series: 1, 4, 9, 16, ?",o:["25","20","36","30"],a:0,e:"Perfect squares: 1², 2², 3², 4², 5² = 25.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Number Series / Missing Number",st:"Difference series",q:"Complete the series: 3, 6, 11, 18, ?",o:["27","25","29","24"],a:0,e:"Differences: +3, +5, +7, +9 (odd numbers). Next = 18 + 9 = 27.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Number Series / Missing Number",st:"Missing number in grid",q:"Rows: (2, 3, 5), (4, 5, 9), (6, 8, ?). What is the missing number?",o:["14","12","16","10"],a:0,e:"In each row, third = first + second: 2+3 = 5, 4+5 = 9, so 6+8 = 14.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Puzzle Test",st:"Stacking / ordering",q:"Five boxes are stacked. Red is on top, Blue at the bottom, Green in the middle. Which colour is on top?",o:["Red","Blue","Green","Yellow"],a:0,e:"Directly given: Red is on top.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Puzzle Test",st:"Comparison",q:"A is taller than B, and B is taller than C. Who is the tallest?",o:["A","B","C","D"],a:0,e:"A > B > C, so A is the tallest.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Puzzle Test",st:"Comparison",q:"Three friends are aged 20, 25 and 30. Who is the oldest?",o:["30-year-old","25-year-old","20-year-old","35-year-old"],a:0,e:"The greatest age is 30.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Puzzle Test",st:"Day puzzle",q:"An exam is on Thursday. Which day is the day before the exam?",o:["Wednesday","Tuesday","Friday","Monday"],a:0,e:"The day before Thursday is Wednesday.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Puzzle Test",st:"Line ordering",q:"P, Q, R, S stand in a line. P is leftmost, S is rightmost, Q is between P and R. What is the order?",o:["P Q R S","P R Q S","P Q S R","Q P R S"],a:0,e:"P leftmost, S rightmost, Q between P and R → P, Q, R, S.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Seating Arrangement",st:"Row positions",q:"Five people sit in a row facing North. Who sits in the middle position?",o:["3rd","2nd","4th","1st"],a:0,e:"In a row of 5, the middle position is the 3rd.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Seating Arrangement",st:"Left / right",q:"A sits to the left of B, and B sits to the left of C. Who is leftmost?",o:["A","B","C","D"],a:0,e:"Order left to right: A, B, C. Leftmost is A.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Seating Arrangement",st:"Facing direction",q:"Five people face South. Which direction does the person in the middle face?",o:["South","North","East","West"],a:0,e:"Everyone faces South, including the middle person.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Seating Arrangement",st:"Opposite facing",q:"Two people face each other. One faces North. Which way does the other face?",o:["South","North","East","West"],a:0,e:"Facing each other means opposite directions: North ↔ South.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Seating Arrangement",st:"Circular opposite",q:"Four people sit around a circle. A is opposite C and B is opposite D. Who sits next to A?",o:["B and D","B only","D only","C"],a:0,e:"Opposite pairs are A–C and B–D, so A's neighbours are B and D.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Syllogism",st:"All–All",q:"All cats are animals. All animals are living beings. What follows about cats?",o:["All cats are living beings","Only animals","All cats are dead","Cannot say"],a:0,e:"All → All chain: cats → animals → living beings. So all cats are living beings.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Syllogism",st:"Some–All",q:"Some pens are books. All books are tables. What follows?",o:["Some pens are tables","No pen is a table","All pens are tables","Cannot say"],a:0,e:"The pens that are books must also be tables → some pens are tables.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Syllogism",st:"No relation",q:"No dog is a cat. All cats are pets. What follows about dogs and pets?",o:["Cannot say","All dogs are pets","No dog is a pet","Some dogs are pets"],a:0,e:"Dogs are excluded from cats, but pets include more than cats. No definite relation between dogs and pets.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Syllogism",st:"All–Some",q:"All A are B. Some B are C. Does it follow that all A are C?",o:["Cannot say","Yes","No","Some A are C"],a:0,e:"The B's that are C may be different B's from the A's. No definite conclusion.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Miscellaneous",st:"Venn diagram",q:"In a class, 30 like cricket, 20 like football and 10 like both. How many like only cricket?",o:["20","10","30","15"],a:0,e:"Only cricket = 30 − 10 (both) = 20.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Miscellaneous",st:"Statement & conclusion",q:"All good students study. Ravi studies. Can we conclude Ravi is a good student?",o:["Cannot say","Yes, he is good","No, he is bad","He is average"],a:0,e:"Studying does not prove goodness — many non-good students also study. This is affirming the consequent.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Miscellaneous",st:"Statement & conclusion",q:"Some teachers are strict. All strict people are fair. What follows?",o:["Some teachers are fair","All teachers are fair","No teacher is fair","Cannot say"],a:0,e:"The strict teachers are also fair → some teachers are fair.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"Reasoning",t:"Miscellaneous",st:"Either–or conclusion",q:"Either A or B is true, and A is true. What about B?",o:["False","True","Cannot say","Both true"],a:0,e:"In an either–or pair, if one is true the other is false.",d:"Medium",tag:"NTPC 2025 pattern"},
+// ===== GENERAL AWARENESS (40 Q in CBT-1) =====
+{s:"GA",t:"History",st:"Ancient India",q:"According to Ashoka's edicts, about how many people were killed in the Kalinga war?",o:["1,00,000","60,000","80,000","40,000"],a:0,e:"Ashoka's edicts record about 1,00,000 killed in the Kalinga war — the event that changed him towards Dhamma.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"History",st:"Medieval India",q:"Who founded the Vijayanagara Empire?",o:["Harihara and Bukka","Krishnadevaraya","Shivaji","Akbar"],a:0,e:"Harihara and Bukka founded Vijayanagara in 1336. Krishnadevaraya was its greatest later ruler.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"History",st:"Modern India — revolts",q:"The Jungle Mahal Uprising is also known by which name?",o:["Paik Rebellion","Bhumij Revolt","Santhal Revolt","Kol Revolt"],a:0,e:"The Jungle Mahal Uprising (1806–1816) is known as the Paik Rebellion.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"History",st:"Modern India — Acts",q:"The Government of India Act 1919 introduced dyarchy in which level of government?",o:["Provinces","Centre","Both Centre and Provinces","Neither"],a:0,e:"Dyarchy (dual government) was introduced in the provinces by the 1919 Act.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"History",st:"Modern India — freedom struggle",q:"In which year did the First War of Indian Independence break out?",o:["1857","1858","1848","1867"],a:0,e:"The revolt of 1857 (Sepoy Mutiny) is regarded as the First War of Independence.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"History",st:"Ancient India — sites",q:"The ancient site of Nagda, excavated for its chalcolithic remains, is located in which state?",o:["Rajasthan","Madhya Pradesh","Gujarat","Bihar"],a:0,e:"Nagda (near Udaipur) is in Rajasthan. Bagor and Gilund are also Rajasthan sites; Ahar is in Rajasthan too.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Geography",st:"Rivers",q:"Which is the longest river of India?",o:["Ganga","Godavari","Yamuna","Narmada"],a:0,e:"The Ganga (~2,525 km in India) is India's longest river. Godavari is the longest of the peninsular rivers.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Geography",st:"States & deserts",q:"Which is the largest state of India by area?",o:["Rajasthan","Madhya Pradesh","Maharashtra","Uttar Pradesh"],a:0,e:"Rajasthan is India's largest state by area (~3.42 lakh km²). The Thar Desert is also in Rajasthan.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Geography",st:"Rivers",q:"The Brahmaputra enters India in which state?",o:["Arunachal Pradesh","Assam","Sikkim","Uttarakhand"],a:0,e:"The Brahmaputra enters India in Arunachal Pradesh (as the Siang/Dihang) and flows through Assam.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Geography",st:"Transport & places",q:"Which of these is a Himalayan river system state pair that is correctly matched?",o:["Ganga — Uttarakhand","Godavari — Maharashtra","Narmada — Gujarat","Krishna — Karnataka"],a:0,e:"The Ganga rises in Uttarakhand (Gangotri). Godavari, Narmada and Krishna are peninsular rivers.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Articles",q:"Article 370 of the Indian Constitution was related to which state?",o:["Jammu & Kashmir","Nagaland","Sikkim","Goa"],a:0,e:"Article 370 gave special status to Jammu & Kashmir (abrogated in 2019).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Articles",q:"Article 356 of the Constitution provides for what?",o:["President's Rule","Fundamental Rights","Directive Principles","Election Commission"],a:0,e:"Article 356 allows the President to impose President's Rule in a state on the Governor's report.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Articles",q:"Article 368 deals with what?",o:["Amendment of the Constitution","Emergency provisions","Citizenship","Union Territories"],a:0,e:"Article 368 lays down the procedure for amending the Constitution.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Fundamental Rights",q:"How many Fundamental Rights are guaranteed by the Constitution?",o:["6","7","5","8"],a:0,e:"Six Fundamental Rights: Equality, Freedom, against Exploitation, Religion, Cultural/Educational, and Constitutional Remedies.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Parliament",q:"The Parliament of India consists of what?",o:["Lok Sabha, Rajya Sabha and the President","Lok Sabha and Rajya Sabha only","Lok Sabha only","Rajya Sabha only"],a:0,e:"Parliament = Lok Sabha + Rajya Sabha + President of India.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Polity",st:"Local governance",q:"Who is the elected head of a Gram Panchayat?",o:["Sarpanch","MLA","MP","Collector"],a:0,e:"The Sarpanch is the elected head of the Gram Panchayat.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Economics",st:"National income",q:"What is the full form of GDP?",o:["Gross Domestic Product","General Domestic Price","Gross Development Plan","Global Domestic Product"],a:0,e:"GDP = Gross Domestic Product — the value of goods and services produced within a country in a year.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Economics",st:"Banking",q:"Who issues currency notes in India (except the ₹1 note)?",o:["Reserve Bank of India","State Bank of India","Government of India","NABARD"],a:0,e:"RBI issues all notes except ₹1, which is issued by the Government of India.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Economics",st:"Agriculture",q:"The Green Revolution in India is mainly associated with which sector?",o:["Agriculture","Industry","Information Technology","Fisheries"],a:0,e:"The Green Revolution (1960s) transformed Indian agriculture, especially wheat production in Punjab, Haryana and UP.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Economics",st:"Institutions",q:"NABARD is related to which sector?",o:["Agriculture and rural development","Banking only","Industry","Foreign trade"],a:0,e:"NABARD = National Bank for Agriculture and Rural Development.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Arts & Culture",st:"Painting",q:"Cheriyal scroll painting belongs to which state?",o:["Telangana","Karnataka","Andhra Pradesh","Tamil Nadu"],a:0,e:"Cheriyal scroll painting is a traditional art of Telangana (Siddipet district).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Arts & Culture",st:"Literature",q:"The Telugu poet Allasani Peddana was patronised by which ruler?",o:["Krishnadevaraya","Akbar","Shivaji","Babur"],a:0,e:"Allasani Peddana, the father of Telugu literature, was in Krishnadevaraya's court (Vijayanagara).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Arts & Culture",st:"Dance forms",q:"Bharatanatyam is the classical dance of which state?",o:["Tamil Nadu","Kerala","Andhra Pradesh","Karnataka"],a:0,e:"Bharatanatyam originates from Tamil Nadu. Kathakali is from Kerala.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Arts & Culture",st:"Monuments",q:"The Ajanta Caves are located in which state?",o:["Maharashtra","Madhya Pradesh","Gujarat","Rajasthan"],a:0,e:"Ajanta Caves (Aurangabad district) are in Maharashtra — famous for ancient Buddhist paintings.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Sports 2025",q:"India won the ICC Champions Trophy 2025 by beating which team in the final?",o:["New Zealand","Australia","Pakistan","England"],a:0,e:"India beat New Zealand in the Champions Trophy 2025 final in Dubai (March 2025).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Sports 2024–25",q:"D. Gukesh became World Chess Champion in which month?",o:["December 2024","January 2025","November 2024","March 2025"],a:0,e:"Gukesh defeated Ding Liren in December 2024 to become World Chess Champion.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Appointments 2025",q:"Who became the Governor of the Reserve Bank of India in December 2024?",o:["Sanjay Malhotra","Shaktikanta Das","Raghuram Rajan","Urjit Patel"],a:0,e:"Sanjay Malhotra took charge as RBI Governor in December 2024, succeeding Shaktikanta Das.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Summits 2025",q:"The G20 Summit of 2025 was hosted by which country?",o:["South Africa","Brazil","India","Indonesia"],a:0,e:"Brazil hosted G20 in 2024; South Africa hosted the 2025 summit in Johannesburg.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Defence 2025",q:"Operation Sindoor (May 2025) was which type of operation?",o:["Military strikes on Pakistan","Flood relief","Space mission","Vaccine drive"],a:0,e:"Operation Sindoor was India's military operation against terror targets in Pakistan after the Pahalgam attack.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Current Affairs",st:"Awards 2025",q:"The Nobel Peace Prize 2025 was awarded to whom?",o:["María Corina Machado","Pope Francis","UNHCR","Malala Yousafzai"],a:0,e:"María Corina Machado (Venezuela) received the 2025 Nobel Peace Prize for her work for democracy. Revise Dec 2026 updates before the exam.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Static GK",st:"Presidents & firsts",q:"Who was the first President of India?",o:["Rajendra Prasad","Sarvepalli Radhakrishnan","A. P. J. Abdul Kalam","Zakir Husain"],a:0,e:"Rajendra Prasad was India's first President (1950).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Static GK",st:"Presidents & firsts",q:"Who was the first woman President of India?",o:["Pratibha Patil","Draupadi Murmu","Sarojini Naidu","Indira Gandhi"],a:0,e:"Pratibha Patil (2007) was the first woman President. Draupadi Murmu is the second (2022).",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Static GK",st:"Presidents & firsts",q:"Who was India's first woman Prime Minister?",o:["Indira Gandhi","Pratibha Patil","Sarojini Naidu","Kiran Bedi"],a:0,e:"Indira Gandhi became Prime Minister in 1966.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Static GK",st:"Space firsts",q:"Who was the first Indian to travel to space?",o:["Rakesh Sharma","Kalpana Chawla","Sunita Williams","Shubhanshu Shukla"],a:0,e:"Rakesh Sharma flew to space in 1984 aboard Soyuz T-11. Kalpana Chawla was the first Indian-American in space.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Govt Schemes & Policies",st:"Flagship schemes",q:"Under PM-KISAN, how much income support does a farmer family get per year?",o:["₹6,000","₹5,000","₹7,200","₹12,000"],a:0,e:"PM-KISAN provides ₹6,000 per year in three instalments of ₹2,000.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Govt Schemes & Policies",st:"Flagship schemes",q:"Ayushman Bharat (PM-JAY) provides health cover of how much per family per year?",o:["₹5 lakh","₹3 lakh","₹10 lakh","₹1 lakh"],a:0,e:"PM-JAY gives ₹5 lakh annual health cover per eligible family.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Govt Schemes & Policies",st:"Flagship schemes",q:"MGNREGA guarantees how many days of wage employment per rural household per year?",o:["100 days","150 days","200 days","365 days"],a:0,e:"MGNREGA guarantees 100 days of wage employment per rural household per year.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Govt Schemes & Policies",st:"Flagship schemes",q:"PM Jan Dhan Yojana is mainly about what?",o:["Bank accounts / financial inclusion","Housing","Education","Health insurance"],a:0,e:"Jan Dhan Yojana aims at financial inclusion through basic bank accounts with RuPay cards.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Physics",st:"Units & motion",q:"What is the SI unit of force?",o:["Newton","Joule","Watt","Pascal"],a:0,e:"Force is measured in Newtons (N). Joule is energy, Watt is power, Pascal is pressure.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Physics",st:"Light & sound",q:"What is the approximate speed of light in vacuum?",o:["3 × 10⁸ m/s","3 × 10⁶ m/s","1.5 × 10⁸ m/s","3 × 10⁵ m/s"],a:0,e:"Speed of light ≈ 3 × 10⁸ metres per second.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Physics",st:"Units & motion",q:"What is the SI unit of power?",o:["Watt","Joule","Newton","Ohm"],a:0,e:"Power is measured in Watts (W). Joule is energy/work, Ohm is resistance.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Physics",st:"Light & sound",q:"Sound travels fastest through which medium?",o:["Solids","Liquids","Gases","Vacuum"],a:0,e:"Sound needs a medium and travels fastest in solids (particles are closest). It cannot travel in vacuum.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Chemistry",st:"Symbols & acids",q:"What is the chemical symbol of gold?",o:["Au","Ag","Gd","Go"],a:0,e:"Gold = Au (from Latin aurum). Ag is silver.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Chemistry",st:"pH & acids",q:"What is the pH of a neutral solution?",o:["7","0","14","1"],a:0,e:"Neutral solutions (like pure water) have pH 7. Below 7 is acidic, above 7 is basic.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Chemistry",st:"pH & acids",q:"Which of these is an acid?",o:["HCl","NaOH","NaCl","Ca(OH)₂"],a:0,e:"HCl (hydrochloric acid) is an acid. NaOH and Ca(OH)₂ are bases; NaCl is a neutral salt.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Chemistry",st:"Atomic numbers",q:"What is the atomic number of carbon?",o:["6","12","4","8"],a:0,e:"Carbon has atomic number 6 (6 protons). Its mass number is 12.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Biology",st:"Cell & body",q:"Which organelle is called the powerhouse of the cell?",o:["Mitochondria","Nucleus","Ribosome","Golgi body"],a:0,e:"Mitochondria produce energy (ATP) — hence the powerhouse of the cell.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Biology",st:"Cell & body",q:"What is the largest organ of the human body?",o:["Skin","Liver","Heart","Brain"],a:0,e:"The skin is the largest organ of the human body.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Biology",st:"Vitamins & blood",q:"Which vitamin is produced in the skin with sunlight?",o:["Vitamin D","Vitamin A","Vitamin B12","Vitamin C"],a:0,e:"Sunlight helps the skin produce Vitamin D.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Biology",st:"Vitamins & blood",q:"Which blood group is called the universal donor?",o:["O negative","A positive","B positive","AB positive"],a:0,e:"O negative can donate to all groups — universal donor. AB positive is the universal recipient.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Environment",st:"Days & ozone",q:"World Environment Day is observed on which date?",o:["5 June","22 April","15 August","5 December"],a:0,e:"World Environment Day = 5 June. Earth Day = 22 April.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Environment",st:"Days & ozone",q:"The ozone layer protects us from which rays?",o:["Ultraviolet (UV)","X-rays","Gamma rays","Infrared"],a:0,e:"Ozone absorbs harmful ultraviolet rays from the sun.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Environment",st:"Movements",q:"The Chipko movement was related to protecting what?",o:["Trees / forests","Water","Air","Soil"],a:0,e:"Chipko (hugging trees) was a movement to protect trees and forests.",d:"Medium",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Computer",st:"Basics",q:"What is the full form of CPU?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing Utility"],a:0,e:"CPU = Central Processing Unit — the brain of the computer.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Computer",st:"Basics",q:"What is the full form of RAM?",o:["Random Access Memory","Read And Modify","Rapid Access Machine","Remote Access Memory"],a:0,e:"RAM = Random Access Memory — temporary working memory.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Computer",st:"Devices",q:"Which of these is an output device?",o:["Monitor","Keyboard","Mouse","Scanner"],a:0,e:"Monitor displays output. Keyboard, mouse and scanner are input devices.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Computer",st:"Internet basics",q:"What is the full form of URL?",o:["Uniform Resource Locator","Universal Resource Link","Uniform Reference Link","Unique Resource Locator"],a:0,e:"URL = Uniform Resource Locator — the address of a web page.",d:"High",tag:"NTPC 2025 pattern"},
+{s:"GA",t:"Computer",st:"Storage",q:"Which of these is a storage device?",o:["Hard Disk","CPU","RAM","Monitor"],a:0,e:"Hard Disk stores data permanently. CPU processes, RAM is temporary memory, Monitor displays.",d:"High",tag:"NTPC 2025 pattern"},
+];
+// ===== APP LOGIC =====
+const TOPIC_NOTES = {
+"Maths|Number System":"<b>Revision:</b> Divisibility — 4: last 2 digits; 3/9: digit sum; 6: 2 & 3 both; 11: alternate sum. Digit tricks: arrange ascending/descending, then pick positions.",
+"Maths|Simplification":"<b>Revision:</b> BODMAS first. Salary-savings: monthly saving × 11 (birthday month spent). Inverse proportion: xy = constant. Interchange: rewrite the expression with swapped signs, then solve.",
+"Maths|HCF & LCM":"<b>Revision:</b> HCF = lowest powers, LCM = highest powers. Same remainder → HCF of differences. Two numbers: HCF × LCM = product.",
+"Maths|Percentage":"<b>Revision:</b> Successive change: multiply factors (1±r/100). Consumption: new cons = new exp ÷ new price. Literacy: total literate − male literate = female literate.",
+"Maths|Ratio & Proportion":"<b>Revision:</b> Direct: y = kx. Inverse: xy = constant (man-days). Division in ratio: share = (part/total) × amount.",
+"Maths|Average":"<b>Revision:</b> Average = sum ÷ count. Replacement: adjust total by the difference. Mean deviation = average of |x − mean|. Average speed = total distance ÷ total time.",
+"Maths|Profit & Loss":"<b>Revision:</b> Profit% = profit/CP × 100. False weight: profit = (less/actual) × 100. SP per dozen: total SP × 12 ÷ quantity.",
+"Maths|Simple Interest":"<b>Revision:</b> SI = PRT/100. Amount = P + SI. Rate from difference: diff SI = diff P × R × T/100.",
+"Maths|Compound Interest":"<b>Revision:</b> A = P(1+R/100)ⁿ. CI−SI (2 yrs) = P(R/100)². Equal-amount split: ratio = (1+r) : 1.",
+"Maths|Discount":"<b>Revision:</b> SP = MP × (1 − d/100). Successive discounts: multiply factors (0.9 × 0.9 = 0.81 → 19% off).",
+"Maths|Partnership":"<b>Revision:</b> Profit ratio = (investment × time) ratio. Share = (part/total) × profit.",
+"Maths|Time & Work":"<b>Revision:</b> Rate = 1/days. Together: add rates. Every-third-day: work per 3-day block, then scale. Man-days = men × days.",
+"Maths|Pipe & Cistern":"<b>Revision:</b> Inlet rate positive, outlet negative. Net rate = 1/t₁ − 1/t₂. Time = 1/net rate.",
+"Maths|Distance, Speed & Time":"<b>Revision:</b> km/h → m/s: × 5/18. Downstream = boat + stream; upstream = boat − stream. Distance = speed × time.",
+"Maths|Algebra":"<b>Revision:</b> x+1/x=k → x²+1/x²=k²−2; x³+1/x³=k³−3k. x−1/x=k → x²+1/x²=k²+2. If x+y+z=0 → x³+y³+z³=3xyz.",
+"Maths|Geometry & Coordinate Geometry":"<b>Revision:</b> Cosine rule: c²=a²+b²−2ab·cosC. Distance = √((x₂−x₁)²+(y₂−y₁)²). Midpoint = average of coordinates.",
+"Maths|Mensuration":"<b>Revision:</b> Rhombus = d₁d₂/2. Cone CSA = πrl (l=√(r²+h²)). Cylinder V = πr²h. Circle C = 2πr.",
+"Maths|Trigonometry":"<b>Revision:</b> sin²θ+cos²θ=1. tan15°+cot15°=4. Standard: sin30=½, cos60=½, tan45=1.",
+"Maths|Height & Distance":"<b>Revision:</b> Poles: vertical diff = L·sinθ. Tower: tanθ = height/shadow. Ladder: Pythagoras.",
+"Maths|Statistics":"<b>Revision:</b> Mean = sum/count. Median = middle value. Mode = most frequent. Mean of 1..n = (n+1)/2.",
+"Reasoning|Analogy":"<b>Revision:</b> Number: try ×n±c, n²±c, n(n−1)/2. Letter: +n shift each. Triple: b = a²+c type. Word: worker–workplace, animal–home.",
+"Reasoning|Blood Relation":"<b>Revision:</b> Draw a family tree. Brother/sister = same generation. Father's brother = uncle. Grandfather's only son = father.",
+"Reasoning|Classification / Odd One Out":"<b>Revision:</b> Check prime vs composite, squares, vowels vs consonants, fruit vs vegetable, sides vs no sides.",
+"Reasoning|Coding-Decoding":"<b>Revision:</b> Letter-sum (A=1…Z=26), +n shift, reverse word, square code. Always verify with the given example first.",
+"Reasoning|Data Sufficiency":"<b>Revision:</b> Test each statement alone. I alone / II alone / both / neither. Beware always-true statements (e.g. 2n is even).",
+"Reasoning|Direction & Distance":"<b>Revision:</b> Right turn = clockwise 90°, left = anticlockwise. Shortest distance: Pythagoras (3-4-5).",
+"Reasoning|Mathematical Operations":"<b>Revision:</b> Replace symbols first, then apply BODMAS on the new expression.",
+"Reasoning|Mix Series":"<b>Revision:</b> Two interleaved series — solve letters and numbers separately.",
+"Reasoning|Number Series / Missing Number":"<b>Revision:</b> Differences (+3,+5,+7…), ×2, squares, grid: third = first + second.",
+"Reasoning|Puzzle Test":"<b>Revision:</b> Fix the definite clues first (top/bottom/middle), then place the rest.",
+"Reasoning|Seating Arrangement":"<b>Revision:</b> Facing centre vs outside flips left/right. Opposite pairs fix neighbours.",
+"Reasoning|Syllogism":"<b>Revision:</b> All→All chains hold. Some+All gives Some. No relation between two groups → cannot say.",
+"Reasoning|Miscellaneous":"<b>Revision:</b> Venn: only = total − both. Statement: studying ≠ good (affirming consequent). Either–or: one true → other false.",
+"GA|History":"<b>Revision:</b> Kalinga 1,00,000 • Vijayanagara 1336 (Harihara-Bukka) • Paik Rebellion • 1919 dyarchy in provinces • 1857 revolt.",
+"GA|Geography":"<b>Revision:</b> Ganga longest • Rajasthan largest state + Thar • Brahmaputra via Arunachal • Nagda (Rajasthan).",
+"GA|Polity":"<b>Revision:</b> Art 370 J&K • Art 356 President's Rule • Art 368 Amendment • 6 Fundamental Rights • Parliament = LS+RS+President.",
+"GA|Economics":"<b>Revision:</b> GDP = Gross Domestic Product • RBI prints notes (₹1 by Govt) • Green Revolution = agriculture • NABARD = agriculture/rural.",
+"GA|Arts & Culture":"<b>Revision:</b> Cheriyal = Telangana • Allasani Peddana → Krishnadevaraya • Bharatanatyam = TN • Ajanta = Maharashtra.",
+"GA|Current Affairs":"<b>Revision (2025):</b> Champions Trophy → NZ • Gukesh Dec 2024 • RBI: Sanjay Malhotra • G20 2025: South Africa • Operation Sindoor. ⚠️ Revise Dec 2026 CA separately.",
+"GA|Static GK":"<b>Revision:</b> 1st President Rajendra Prasad • 1st woman President Pratibha Patil • 1st woman PM Indira Gandhi • 1st Indian in space Rakesh Sharma (1984).",
+"GA|Govt Schemes & Policies":"<b>Revision:</b> PM-KISAN ₹6,000/yr • PM-JAY ₹5 lakh • MGNREGA 100 days • Jan Dhan = bank accounts.",
+"GA|Physics":"<b>Revision:</b> Force = Newton • Power = Watt • Light 3×10⁸ m/s • Sound fastest in solids.",
+"GA|Chemistry":"<b>Revision:</b> Gold = Au • Neutral pH 7 • HCl acid • Carbon atomic number 6.",
+"GA|Biology":"<b>Revision:</b> Mitochondria = powerhouse • Skin largest organ • Vitamin D from sun • O− universal donor.",
+"GA|Environment":"<b>Revision:</b> Environment Day 5 June • Ozone blocks UV • Chipko = trees.",
+"GA|Computer":"<b>Revision:</b> CPU = Central Processing Unit • RAM = Random Access Memory • Monitor = output • URL = Uniform Resource Locator • Hard Disk = storage."
+};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const LS_KEY = "ntpc2026_v1";
+let state = { ans:{}, star:[], theme:"dark" };
+try { const s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.ans) state = s; } catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+const ALL = DATA.map((q,i)=>({...q, id:i}));
+const SUBJECTS = ["All","Maths","Reasoning","GA"];
+const SUBJ_LABEL = {Maths:"🧮 Maths", Reasoning:"🧩 Reasoning", GA:"🌍 General Awareness"};
+let curSubj="All", curTopic="All", curType="All", curStatus="all", query="";
+function topicsOf(subj){ return [...new Set(ALL.filter(q=>subj==="All"||q.s===subj).map(q=>q.t))].sort(); }
+function typesOf(subj,topic){ return [...new Set(ALL.filter(q=>(subj==="All"||q.s===subj)&&(topic==="All"||q.t===topic)).map(q=>q.st))].sort(); }
+function filtered(){
+  return ALL.filter(q=>{
+    if(curSubj!=="All" && q.s!==curSubj) return false;
+    if(curTopic!=="All" && q.t!==curTopic) return false;
+    if(curType!=="All" && q.st!==curType) return false;
+    if(curStatus==="left" && state.ans[q.id]!==undefined) return false;
+    if(curStatus==="wrong" && !(state.ans[q.id]!==undefined && state.ans[q.id]!==q.a)) return false;
+    if(curStatus==="star" && !state.star.includes(q.id)) return false;
+    if(query){ const hay=(q.s+" "+q.t+" "+q.st+" "+q.q+" "+q.o.join(" ")).toLowerCase(); if(!hay.includes(query)) return false; }
+    return true;
+  });
+}
+function stats(){
+  let att=0, cor=0, wro=0;
+  for(const q of ALL){ const c=state.ans[q.id]; if(c!==undefined){ att++; if(c===q.a) cor++; else wro++; } }
+  const score = Math.round((cor - wro/3)*10)/10;
+  const acc = att? Math.round(cor/att*100) : null;
+  return {att,cor,wro,score,acc,total:ALL.length};
+}
+function subjStats(subj){
+  const qs = ALL.filter(q=>q.s===subj); let att=0;
+  for(const q of qs) if(state.ans[q.id]!==undefined) att++;
+  return {att,total:qs.length};
+}
+function topicProgress(subj,topic){
+  const qs = ALL.filter(q=>(subj==="All"||q.s===subj)&&q.t===topic); let att=0;
+  for(const q of qs) if(state.ans[q.id]!==undefined) att++;
+  return att+"/"+qs.length;
+}
+function renderDashboard(){
+  const st = stats();
+  const pct = Math.round(st.att/st.total*100);
+  $("#overallFill").style.width = pct+"%";
+  $("#overallText").textContent = pct+"% complete • "+st.att+"/"+st.total+" attempted";
+  $("#stAtt").textContent = st.att; $("#stCor").textContent = st.cor; $("#stWro").textContent = st.wro;
+  $("#stAcc").textContent = st.acc===null? "—" : st.acc+"%"; $("#stScore").textContent = st.score;
+  $("#subjBars").innerHTML = ["Maths","Reasoning","GA"].map(s=>{
+    const ss = subjStats(s); const p = ss.total? Math.round(ss.att/ss.total*100):0;
+    return `<div class="subj-row"><span>${SUBJ_LABEL[s]}</span><div class="bar"><div class="fill" style="width:${p}%"></div></div><span>${ss.att}/${ss.total}</span></div>`;
+  }).join("");
+}
+function renderChips(){
+  $("#subjChips").innerHTML = SUBJECTS.map(s=>{
+    const label = s==="All"? "📚 All subjects" : SUBJ_LABEL[s];
+    const cnt = s==="All"? ALL.length : ALL.filter(q=>q.s===s).length;
+    return `<button class="chip ${curSubj===s?"on":""}" data-subj="${s}">${label} <small>(${cnt})</small></button>`;
+  }).join("");
+  const topics = topicsOf(curSubj);
+  $("#topicChips").innerHTML = `<button class="chip ${curTopic==="All"?"on":""}" data-topic="All">All topics</button>` +
+    topics.map(t=>`<button class="chip ${curTopic===t?"on":""}" data-topic="${t}">${t} <small>${topicProgress(curSubj,t)}</small></button>`).join("");
+  const types = curTopic==="All"? [] : typesOf(curSubj,curTopic);
+  $("#subChips").innerHTML = types.length? `<button class="chip ${curType==="All"?"on":""}" data-type="All">All types</button>` +
+    types.map(t=>`<button class="chip ${curType===t?"on":""}" data-type="${t}">${t}</button>`).join("") : "";
+  const note = $("#topicNotes");
+  if(curTopic!=="All" && TOPIC_NOTES[curSubj+"|"+curTopic]){ note.innerHTML = TOPIC_NOTES[curSubj+"|"+curTopic]; note.hidden=false; }
+  else note.hidden=true;
+}
+function qCard(q, opts={}){
+  const chosen = opts.mock? opts.mockAns[q.id] : state.ans[q.id];
+  const answered = chosen!==undefined;
+  const isStar = state.star.includes(q.id);
+  const letters = ["A","B","C","D"];
+  const optHtml = q.o.map((o,i)=>{
+    let cls="opt";
+    if(answered){ if(i===q.a) cls+=" correct"; else if(i===chosen) cls+=" wrong"; }
+    return `<button class="${cls}" data-qid="${q.id}" data-opt="${i}" ${answered?"disabled":""}><span class="k">${letters[i]}</span><span>${o}</span></button>`;
+  }).join("");
+  let explain="";
+  if(answered){
+    const ok = chosen===q.a;
+    explain = `<div class="explain ${ok?"":"bad"}"><b>${ok?"✅ Correct!":"❌ Wrong. Correct answer: "+letters[q.a]+") "+q.o[q.a]}</b><br>${q.e}</div>`;
+  }
+  return `<article class="qcard" id="q-${q.id}">
+    <div class="qhead"><span class="tag">${SUBJ_LABEL[q.s]||q.s}</span><span class="tag">${q.t}</span><span class="tag">${q.st}</span>
+    <span class="tag ${q.d==="High"?"high":""}">${q.d} probability</span><span class="tag">${q.tag}</span>
+    <button class="star ${isStar?"on":""}" data-star="${q.id}" aria-label="Star question">${isStar?"★":"☆"}</button></div>
+    <div class="qtext">Q${q.id+1}. ${q.q}</div>
+    <div class="opts">${optHtml}</div>${explain}</article>`;
+}
+function renderQuestions(){
+  const list = filtered();
+  $("#qCount").textContent = list.length+" question(s) shown • "+ALL.length+" total in bank";
+  $("#qList").innerHTML = list.length? list.map(q=>qCard(q)).join("") : `<div class="empty">No questions match. Try clearing search/filters.</div>`;
+}
+function renderAll(){ renderDashboard(); renderChips(); renderQuestions(); }
+// ---- events ----
+$("#subjChips").addEventListener("click",e=>{ const b=e.target.closest("[data-subj]"); if(!b) return; curSubj=b.dataset.subj; curTopic="All"; curType="All"; renderAll(); });
+$("#topicChips").addEventListener("click",e=>{ const b=e.target.closest("[data-topic]"); if(!b) return; curTopic=b.dataset.topic; curType="All"; renderAll(); });
+$("#subChips").addEventListener("click",e=>{ const b=e.target.closest("[data-type]"); if(!b) return; curType=b.dataset.type; renderAll(); });
+$("#search").addEventListener("input",e=>{ query=e.target.value.trim().toLowerCase(); renderQuestions(); });
+$("#statusFilter").addEventListener("change",e=>{ curStatus=e.target.value; renderQuestions(); });
+document.addEventListener("click",e=>{
+  const star = e.target.closest("[data-star]");
+  if(star){ const id=+star.dataset.star; const i=state.star.indexOf(id); if(i>=0) state.star.splice(i,1); else state.star.push(id); save(); renderQuestions(); return; }
+  const opt = e.target.closest(".opt");
+  if(opt && !opt.disabled){
+    const qid=+opt.dataset.qid, oi=+opt.dataset.opt;
+    if(state.ans[qid]!==undefined) return;
+    state.ans[qid]=oi; save();
+    const y=window.scrollY; renderAll(); window.scrollTo(0,y);
+  }
+});
+$("#resetBtn").addEventListener("click",()=>{ if(confirm("Reset all progress, stars and score?")){ state={ans:{},star:[],theme:state.theme}; save(); renderAll(); } });
+// ---- theme ----
+function applyTheme(){ document.documentElement.dataset.theme=state.theme; $("#themeBtn").textContent = state.theme==="dark"? "☀️ Day" : "🌙 Night"; }
+$("#themeBtn").addEventListener("click",()=>{ state.theme = state.theme==="dark"? "light":"dark"; save(); applyTheme(); });
+// ---- tabs ----
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{
+  $$(".tab").forEach(x=>x.classList.remove("on")); t.classList.add("on");
+  const v=t.dataset.view;
+  $("#view-practice").hidden = v!=="practice";
+  $("#view-mock").hidden = v!=="mock";
+  $("#view-analysis").hidden = v!=="analysis";
+}));
+// ---- mock ----
+let mockQs=[], mockAns={}, timerId=null, timeLeft=5400, mockDone=false;
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function sample(subj,n){ return shuffle(ALL.filter(q=>q.s===subj)).slice(0,n); }
+function fmt(s){ const m=Math.floor(s/60), r=s%60; return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0"); }
+function renderMockList(){
+  $("#mockList").innerHTML = mockQs.map(q=>qCard(q,{mock:true,mockAns})).join("");
+  const att = Object.keys(mockAns).length;
+  $("#mockMeta").textContent = att+"/"+mockQs.length+" answered • "+fmt(timeLeft)+" left";
+}
+$("#startMock").addEventListener("click",()=>{
+  mockQs = shuffle([...sample("GA",40),...sample("Maths",30),...sample("Reasoning",30)]);
+  mockAns={}; mockDone=false; timeLeft=5400;
+  $("#mockScore").hidden=true; $("#submitMock").hidden=false; $("#startMock").textContent="↺ Restart mock";
+  renderMockList();
+  clearInterval(timerId);
+  $("#timer").textContent=fmt(timeLeft); $("#timer").classList.remove("warn");
+  timerId=setInterval(()=>{ timeLeft--; $("#timer").textContent=fmt(timeLeft); if(timeLeft<=600) $("#timer").classList.add("warn"); if(timeLeft<=0){ clearInterval(timerId); submitMock(true); } },1000);
+  $("#mockList").scrollIntoView({behavior:"smooth"});
+});
+$("#mockList").addEventListener("click",e=>{
+  const opt=e.target.closest(".opt"); if(!opt||mockDone) return;
+  mockAns[+opt.dataset.qid]=+opt.dataset.opt; renderMockList();
+});
+function submitMock(auto){
+  if(!mockQs.length) return;
+  mockDone=true; clearInterval(timerId); $("#submitMock").hidden=true;
+  let cor=0,wro=0,left=0;
+  for(const q of mockQs){ const c=mockAns[q.id]; if(c===undefined) left++; else if(c===q.a) cor++; else wro++; }
+  const score=Math.round((cor-wro/3)*10)/10;
+  const pct=Math.round(score/100*100);
+  $("#mockScore").hidden=false;
+  $("#mockScore").innerHTML=`<h3>${auto?"⏰ Time up — auto-submitted":"✅ Mock submitted"} — Scorecard</h3>
+    <div class="scoregrid">
+      <div class="stat"><b>${cor}</b><span>Correct</span></div>
+      <div class="stat"><b>${wro}</b><span>Wrong (−1/3)</span></div>
+      <div class="stat"><b>${left}</b><span>Skipped</span></div>
+      <div class="stat"><b>${score}/100</b><span>Score (${pct}%)</span></div>
+    </div>
+    <p class="muted">CBT-1 qualifying (minimum): UR/EWS 40 • OBC/SC 30 • ST 25. Actual cut-offs are higher and normalised — aim 75+ for safety. Review every wrong answer below, then redo those topics in Practice.</p>`;
+  $("#mockList").innerHTML = mockQs.map(q=>qCard(q,{mock:true,mockAns})).join("");
+  $("#mockScore").scrollIntoView({behavior:"smooth"});
+}
+$("#submitMock").addEventListener("click",()=>submitMock(false));
+// ---- init ----
+applyTheme(); renderAll();
+</script>
+</body>
+</html>
