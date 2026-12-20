@@ -1,30 +1,36 @@
-# Giveaways
+# PrepGrid
 
-This app uses a Vercel serverless function (`api/giveaways.js`) to access JSONBin. The JSONBin credentials are read only by the server function and must not be added to `index.html` or other browser files.
+PrepGrid is a static, responsive exam-preparation workspace for **SSC** and **Railway NTPC** learners. The landing page gives both tracks equal prominence and guides a learner through:
 
-## Vercel setup
+`exam → year → exam type / level → subject → topic → practice`
 
-1. In the Vercel project, open **Settings → Environment Variables**.
-2. Add `JSONBIN_BIN_ID` and `JSONBIN_MASTER_KEY` for the environments you use (Production, Preview, and/or Development).
-3. Make sure the JSONBin record is initialized with an object such as `{"giveaways":{}}`.
-4. Redeploy the project so the function receives the environment variables.
+## Included flows
 
-For local development with Vercel CLI, copy `.env.example` to `.env.local`, fill in your values locally, and run `vercel dev`. `.env.local` is ignored by Git.
+- SSC: CGL, CHSL, CPO, MTS, GD, Stenographer and JE
+- Railway NTPC: Graduate and Undergraduate levels
+- Year selection for 2022–2026
+- Subject maps for English, Quantitative Aptitude / Mathematics, Reasoning, General Awareness and Computer Knowledge
+- Topic library with English topics such as Synonyms, Antonyms, One Word Substitution, Idioms & Phrases, Spotting Errors and more
+- Short interactive practice sets with instant feedback, explanations, bookmarks and device-local progress
+- Light/dark theme, responsive mobile navigation and a searchable topic library
+- The existing full NTPC prediction paper is preserved at [`ntpc-graduate-2026.html`](./ntpc-graduate-2026.html)
 
-## Winner capacity
+## Local preview
 
-Choose 10, 20, 50, 100, a custom whole number from 1 to 1,000,000, or Unlimited. The admin dashboard allows changing the capacity; a finite capacity cannot be lower than the number of existing winners unless a reward-link or password change resets the statistics.
+This is a zero-build static site. Run any static server from the repository root, for example:
 
-## Link expiry
+```bash
+python3 -m http.server 3000 --bind 0.0.0.0
+```
 
-Choose a preset from 1 to 10 days, a custom whole number from 1 to 36,500 days, or Unlimited (no time-based expiry). An unlimited link can still stop accepting winners when its winner capacity is reached. Changing the expiry in admin settings starts the new period from the time of the change and keeps existing statistics; saving without changing the period leaves the existing expiry date intact. Restarting renews a finite period, while an unlimited link remains unlimited. Previously expired giveaways can be removed automatically 30 days after expiry when another giveaway is created.
+Then open `http://localhost:3000`.
 
-Run the tests with `node --test tests/*.test.js` (Node.js 18 or newer). The tests mock JSONBin and do not touch production data.
+## Existing giveaway API
 
-## Google indexing
+The original Vercel serverless giveaway API remains in `api/giveaways.js` with its JSONBin environment variables documented in `.env.example`. Its tests continue to run with:
 
-After deployment, add `https://passdrops.vercel.app/` as a URL-prefix property in Google Search Console, verify ownership, submit `https://passdrops.vercel.app/sitemap.xml`, and use URL Inspection to request indexing for the homepage. Metadata helps describe the page, but Google decides whether and when to index it. If the production domain changes, update the canonical URL, `robots.txt`, and `sitemap.xml` too.
+```bash
+node --test tests/*.test.js
+```
 
-## Important: rotate the exposed key
-
-The previous frontend version included the JSONBin master key in browser JavaScript. Removing it from the current page does not remove it from existing deployments or Git history. Revoke/rotate that key in JSONBin, then add the **new** key only as `JSONBIN_MASTER_KEY` in Vercel. Do not commit the real key or send it in chat.
+The current homepage is the PrepGrid study experience; the giveaway API is retained for existing data and deployments.

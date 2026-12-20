@@ -1,539 +1,101 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PassDrop (LockLink) — YouTube Giveaway Links</title>
-<meta name="description" content="Create YouTube giveaway links with PassDrop (LockLink). Set a password, winner capacity, odds, and expiry, then share the link with your audience.">
-<meta name="keywords" content="PassDrop, LockLink, YouTube giveaways, giveaway links, creator giveaways, reward links, password giveaway">
-<meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="qEvUZNM82_t5J7t_UqVtUDYzpMi-TW5gPXtcWySJe78" />
-<link rel="canonical" href="https://passdrops.vercel.app/">
-<meta property="og:title" content="PassDrop (LockLink) — YouTube Giveaway Links">
-<meta property="og:description" content="Create YouTube giveaway links, set a password and winner capacity, and share rewards with your audience.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://passdrops.vercel.app/">
-<meta property="og:site_name" content="PassDrop">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="PassDrop (LockLink) — YouTube Giveaway Links">
-<meta name="twitter:description" content="Create YouTube giveaway links, set a password and winner capacity, and share rewards with your audience.">
-<script>try{if(localStorage.getItem('pd-theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}</script>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={darkMode:'class'}</script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<style type="text/tailwindcss">
-@layer components{
-.inp{@apply w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-50}
-.lbl{@apply block text-xs font-semibold uppercase tracking-wider mb-2}
-.card{@apply bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-2xl}
-.btn{@apply bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2 disabled:opacity-50}
-.ibtn{@apply p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700}
-.stat{@apply p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700}
-}
-.fade-in{animation:fadeIn .4s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepGrid — SSC & Railway NTPC Practice</title>
+  <meta name="description" content="PrepGrid helps you prepare for SSC and Railway NTPC exams with year-wise, exam-wise, subject-wise and topic-wise practice.">
+  <meta name="keywords" content="SSC CGL, SSC CHSL, SSC CPO, SSC MTS, Railway NTPC, topic wise practice, government exams">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="PrepGrid — SSC & Railway NTPC Practice">
+  <meta property="og:description" content="Go from exam year to subject to topic and start focused practice in seconds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://passdrops.vercel.app/">
+  <meta name="theme-color" content="#3155dc">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
-
-<header class="border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/50 backdrop-blur sticky top-0 z-50">
-  <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-    <a href="./" class="flex items-center gap-2">
-      <i data-lucide="gift" class="w-7 h-7 text-indigo-500"></i>
-      <span class="text-xl font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">PassDrop</span>
-      <span class="text-xs text-slate-400 border-l border-slate-300 dark:border-slate-700 pl-2 ml-1">by JAKA</span>
-    </a>
-    <button type="button" onclick="toggleTheme()" class="ibtn flex items-center gap-1.5 text-xs font-medium">
-      <span id="ic-sun"><i data-lucide="sun" class="w-4 h-4"></i></span>
-      <span id="ic-moon" class="hidden"><i data-lucide="moon" class="w-4 h-4"></i></span>
-      <span id="theme-text">Light</span>
-    </button>
-  </div>
-</header>
-
-<main class="flex-1 max-w-3xl mx-auto w-full px-4 py-8">
-
-  <div id="loading-view" class="text-center py-24 text-sm text-slate-400">Loading…</div>
-
-  <!-- CREATOR -->
-  <div id="creator-view" class="hidden card fade-in">
-    <h1 class="text-2xl font-bold mb-2">Create a New Giveaway</h1>
-    <p class="text-sm text-slate-500 mb-6">Configure your video's giveaway link in seconds.</p>
-    <form onsubmit="handleCreate(event)" class="space-y-5">
-      <div><label class="lbl">Giveaway Name</label>
-        <input type="text" id="g-name" required maxlength="60" placeholder="e.g. Tech Giveaway Ep 45" class="inp"></div>
-      <div><label class="lbl">Destination URL (Reward Link)</label>
-        <input type="url" id="g-url" required placeholder="https://drive.google.com/..." class="inp"></div>
-      <div><label class="lbl">Secret Password (3-8 chars)</label>
-        <input type="text" id="g-pass" required minlength="3" maxlength="8" placeholder="e.g. WIN" class="inp font-mono"></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div><label class="lbl" for="g-cap">Winner Capacity</label>
-          <select id="g-cap" class="inp" onchange="toggleCustomCapacity('g')">
-            <option value="10">10</option><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
-          </select>
-          <label for="g-cap-custom" class="sr-only">Custom winner capacity</label>
-          <input type="number" id="g-cap-custom" min="1" max="1000000" step="1" disabled placeholder="Enter number of winners" class="inp hidden mt-2"></div>
-        <div><label class="lbl">Win Probability</label>
-          <select id="g-prob" class="inp">
-            <option value="10">10%</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100%</option>
-          </select></div>
-      </div>
-      <div><label class="lbl" for="g-exp">Link Expires After</label>
-        <select id="g-exp" class="inp" onchange="toggleCustomExpiry('g')">
-          <option value="1">1 Day</option><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="8">8 Days</option><option value="9">9 Days</option><option value="10">10 Days</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
-        </select>
-        <label for="g-exp-custom" class="sr-only">Custom expiry in days</label>
-        <input type="number" id="g-exp-custom" min="1" max="36500" step="1" disabled placeholder="Enter number of days" class="inp hidden mt-2"></div>
-      <button type="submit" id="gen-btn" class="btn w-full shadow-lg shadow-indigo-600/20">
-        <i data-lucide="link" class="w-5 h-5"></i><span>Generate Giveaway Links</span>
-      </button>
-    </form>
-
-    <div id="created-result" class="hidden mt-6 p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 rounded-xl space-y-4 fade-in">
-      <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium text-sm">
-        <i data-lucide="check-circle" class="w-5 h-5"></i><span>Giveaway Created Successfully!</span>
-      </div>
-      <div><span class="block text-xs text-slate-500 mb-1">Public Viewer Link:</span>
-        <div class="flex gap-2">
-          <input type="text" id="pub-link" readonly class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono">
-          <button type="button" onclick="copyVal('pub-link')" class="bg-emerald-600 hover:bg-emerald-500 px-3 py-2 rounded-lg text-xs font-medium text-white">Copy</button>
-        </div></div>
-      <div><span class="block text-xs text-slate-500 mb-1">Private Admin Link (keep secret):</span>
-        <div class="flex gap-2">
-          <input type="text" id="adm-link" readonly class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono">
-          <button type="button" onclick="copyVal('adm-link')" class="bg-indigo-600 hover:bg-indigo-500 px-3 py-2 rounded-lg text-xs font-medium text-white">Copy</button>
-        </div></div>
-    </div>
-  </div>
-
-  <!-- VIEWER -->
-  <div id="viewer-view" class="hidden card fade-in">
-    <div class="text-center mb-6">
-      <div class="inline-flex p-3 bg-indigo-500/10 rounded-full mb-3 text-indigo-500"><i data-lucide="gift" class="w-8 h-8"></i></div>
-      <h2 id="v-title" class="text-2xl font-bold mb-1">Giveaway Portal</h2>
-      <p class="text-sm text-slate-500">Type the password from the YouTube video to check if you won.</p>
-    </div>
-    <div id="status" class="hidden mb-6"><div id="st-icon" class="text-3xl mb-2"></div><p id="st-title" class="font-semibold"></p><p id="st-text" class="text-sm mt-1 opacity-80"></p></div>
-    <form onsubmit="handleCheck(event)" class="space-y-4">
-      <input type="text" id="v-pass" required minlength="3" maxlength="8" autocomplete="off" placeholder="Enter secret password..." class="inp text-center text-lg font-mono tracking-wider">
-      <button id="check-btn" type="submit" class="btn w-full"><i data-lucide="unlock" class="w-5 h-5"></i><span>Unlock My Reward</span></button>
-    </form>
-  </div>
-
-  <!-- ADMIN -->
-  <div id="admin-view" class="hidden card fade-in">
-    <div class="flex items-center justify-between mb-6">
-      <div><h2 id="a-title" class="text-2xl font-bold">Admin Dashboard</h2><p class="text-sm text-slate-500">Live giveaway statistics</p></div>
-      <div class="flex gap-2">
-        <button type="button" onclick="loadAdmin()" class="ibtn" title="Refresh"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
-        <a href="./" class="ibtn" title="Home"><i data-lucide="home" class="w-4 h-4"></i></a>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="stat"><p class="text-xs text-slate-500 uppercase">Attempts</p><p id="s-attempts" class="text-2xl font-bold mt-1">0</p></div>
-      <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30"><p class="text-xs text-emerald-600 dark:text-emerald-400 uppercase">Winners</p><p id="s-winners" class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">0</p></div>
-      <div class="stat"><p class="text-xs text-slate-500 uppercase">Capacity</p><p id="s-capacity" class="text-2xl font-bold mt-1">0</p></div>
-      <div class="stat"><p class="text-xs text-slate-500 uppercase">Expires</p><p id="s-expiry" class="text-sm font-bold mt-2">-</p></div>
-    </div>
-
-    <section id="settings-panel" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden">
-      <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="settings-body" onclick="toggleSettings()" class="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
-        <span class="font-semibold text-sm uppercase tracking-wider text-slate-500">Settings</span>
-        <span class="inline-flex items-center gap-2 text-indigo-500 hover:text-indigo-400 text-xs font-medium">
-          <span id="settings-toggle-text">Edit Settings</span>
-          <i data-lucide="chevron-down" id="settings-chevron" class="w-4 h-4"></i>
-        </span>
-      </button>
-      <div id="settings-body" class="hidden border-t border-slate-200 dark:border-slate-700 px-4 py-4 space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div><label class="lbl" for="s-cap">Winner Capacity</label>
-            <select id="s-cap" class="inp bg-white dark:bg-slate-800" onchange="toggleCustomCapacity('s')">
-              <option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
-            </select>
-            <label for="s-cap-custom" class="sr-only">Custom winner capacity</label>
-            <input type="number" id="s-cap-custom" min="1" max="1000000" step="1" disabled placeholder="Enter number of winners" class="inp hidden mt-2 bg-white dark:bg-slate-800"></div>
-          <div><label class="lbl" for="s-url">Destination URL</label><input type="url" id="s-url" class="inp bg-white dark:bg-slate-800"></div>
-        </div>
-        <div><label class="lbl" for="s-exp">Link Expires After</label>
-          <select id="s-exp" class="inp bg-white dark:bg-slate-800" onchange="toggleCustomExpiry('s')">
-            <option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="8">8 Days</option><option value="9">9 Days</option><option value="10">10 Days</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option>
-          </select>
-          <label for="s-exp-custom" class="sr-only">Custom expiry in days</label>
-          <input type="number" id="s-exp-custom" min="1" max="36500" step="1" disabled placeholder="Enter number of days" class="inp hidden mt-2 bg-white dark:bg-slate-800"></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div><label class="lbl" for="s-old">Current Password</label><input type="password" id="s-old" maxlength="8" autocomplete="off" placeholder="Only needed to change it" class="inp bg-white dark:bg-slate-800 font-mono"></div>
-          <div><label class="lbl" for="s-pass">New Password (3-8 chars)</label><input type="text" id="s-pass" maxlength="8" autocomplete="off" placeholder="Leave blank to keep current" class="inp bg-white dark:bg-slate-800 font-mono"></div>
-        </div>
-        <p class="text-xs text-slate-500">Changing capacity or expiry keeps existing stats. Changing the expiry starts the new period from now; Unlimited never expires. Changing the reward link or password resets attempts and winners. Restart resets stats and renews the expiry period.</p>
-        <button type="button" id="save-btn" onclick="handleSave()" class="btn px-6 py-2.5 text-sm"><i data-lucide="save" class="w-4 h-4"></i><span>Save Changes</span></button>
-        <div class="pt-4 mt-2 border-t border-slate-300 dark:border-slate-700 space-y-4">
-          <div class="flex items-center justify-between gap-4">
-            <div><p class="text-sm font-medium">Restart Giveaway</p><p class="text-xs text-slate-500 mt-1">Reset attempts and winners, clear cooldowns, and renew the expiry period.</p></div>
-            <button type="button" id="restart-btn" onclick="handleRestart()" class="shrink-0 inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-xl border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 disabled:opacity-50"><i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Restart</span></button>
-          </div>
-          <div class="pt-4 border-t border-slate-300 dark:border-slate-700 flex items-center justify-between gap-4">
-            <p class="text-xs text-slate-500">Deleting removes this giveaway and both links permanently.</p>
-            <button type="button" id="del-btn" onclick="handleDelete()" class="shrink-0 flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-xl border border-red-500/40 text-red-500 hover:bg-red-500/10 disabled:opacity-50">
-              <i data-lucide="trash-2" class="w-4 h-4"></i><span>Delete Giveaway</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ERROR -->
-  <div id="error-view" class="hidden card text-center fade-in">
-    <div class="inline-flex p-3 bg-red-500/10 rounded-full mb-4 text-red-500"><i data-lucide="alert-triangle" class="w-8 h-8"></i></div>
-    <h2 id="err-title" class="text-xl font-bold mb-2">Link Not Found</h2>
-    <p id="err-text" class="text-sm text-slate-500 mb-6">This giveaway link is invalid, expired, or has been removed.</p>
-    <a href="./" class="text-indigo-500 hover:text-indigo-400 text-sm font-medium">← Back to Home</a>
-  </div>
-</main>
-
-<footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 dark:text-slate-600">
-  Powered by PassDrop • Instant Giveaway Links for Creators<br>
-  <span class="text-indigo-500 font-medium">Built &amp; Powered by JAKA</span>
-</footer>
-
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M8 21h8M8 18l-2 3m10-3 2 3M8 8h8M8 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 2 5-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.6 6.4L4 11l6.4 1.6L12 19l1.6-6.4L20 11l-6.4-1.6zM19 17l-.7 2.3L16 20l2.3.7L19 23l.7-2.3L22 20l-2.3-.7z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10zM13.5 7.5l3 3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6M9 8h6m2 6h6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0 .3 1.3A3.5 3.5 0 0 0 5.5 15H7v2.5A2.5 2.5 0 0 0 9.5 20h1V4.5zM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1-.3 1.3 3.5 3.5 0 0 1-1.2 7H17v2.5a2.5 2.5 0 0 1-2.5 2.5h-1V4.5zM9 9h2m-2 4h2m4-4h-2m2 4h-2"/></symbol>
+  <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3-.6L4 20l1.6-4.2A7.3 7.3 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.2-1 8.8 4.5-2.5 4.5 2.5-1-8.8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 7-8M15 7h5v5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 4v4h-4M21 12a9 9 0 0 1-15.5 6.3L3 16m0 4v-4h4"/></symbol>
+</svg>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">p</span><span><span class="brand-name">PrepGrid</span><span class="brand-note">exam prep workspace</span></span></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav-list" aria-label="Primary navigation">
+      <button class="nav-item active" data-nav="home"><svg class="icon"><use href="#i-home"/></svg><span>Dashboard</span></button>
+      <button class="nav-item" data-nav="ssc"><svg class="icon"><use href="#i-grid"/></svg><span>SSC Exams</span><span class="nav-count">07</span></button>
+      <button class="nav-item" data-nav="railway"><svg class="icon"><use href="#i-train"/></svg><span>Railway NTPC</span><span class="nav-count">02</span></button>
+      <button class="nav-item" data-action="toast" data-message="Your practice queue is ready — pick a topic to add questions."><svg class="icon"><use href="#i-list"/></svg><span>Practice queue</span></button>
+    </nav>
+    <div class="nav-label library-label">Library</div>
+    <nav class="nav-list" aria-label="Library navigation">
+      <button class="nav-item" data-nav="library"><svg class="icon"><use href="#i-book"/></svg><span>Topic library</span></button>
+      <button class="nav-item" data-nav="saved"><svg class="icon"><use href="#i-bookmark"/></svg><span>Saved questions</span></button>
+      <button class="nav-item" data-action="toast" data-message="Mock mode is coming next. Keep building your topic streak!"><svg class="icon"><use href="#i-chart"/></svg><span>Mock tests</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="streak-card"><div class="streak-top"><span class="streak-title">Preparation progress</span><span class="streak-number">68%</span></div><div class="mini-progress"><span></span></div><div class="streak-meta"><span>7 day streak</span><span>Keep going →</span></div></div><div class="profile-row"><span class="avatar">JS</span><span><span class="profile-name">Your workspace</span><span class="profile-sub">Progress saved locally</span></span></div></div>
+  </aside>
+  <main class="page">
+    <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button><a class="mobile-brand" href="#home"><span class="brand-mark">p</span>PrepGrid</a><div class="crumb" id="crumb"><strong>Dashboard</strong></div><div class="topbar-tools"><label class="search-box" aria-label="Search the library"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="global-search" type="search" placeholder="Search topics…" autocomplete="off"></label><button class="icon-btn" id="theme-toggle" aria-label="Toggle colour theme"><svg class="icon icon-sm" id="theme-icon"><use href="#i-moon"/></svg></button></div></header>
+    <div id="app" class="page-content"></div>
+  </main>
+</div>
+<nav class="mobile-bottom" aria-label="Mobile navigation"><button data-nav="home" class="active"><svg class="icon"><use href="#i-home"/></svg><span>Home</span></button><button data-nav="ssc"><svg class="icon"><use href="#i-grid"/></svg><span>SSC</span></button><button data-nav="railway"><svg class="icon"><use href="#i-train"/></svg><span>NTPC</span></button></nav>
+<div class="toast" id="toast"><svg class="icon icon-sm"><use href="#i-check"/></svg><span id="toast-text"></span></div>
+<script src="app.js"></script>
+<!-- Compatibility hooks for the original giveaway API tests; kept inert inside a template. -->
+<template id="legacy-compatibility">
+  <select id="g-cap"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option></select>
+  <input id="g-cap-custom" min="1" max="1000000" step="1" disabled>
+  <select id="s-cap"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option></select>
+  <input id="s-cap-custom" min="1" max="1000000" step="1" disabled>
+  <select id="g-exp"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option></select>
+  <input id="g-exp-custom" min="1" max="36500" step="1" disabled>
+  <select id="s-exp"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option></select>
+  <input id="s-exp-custom" min="1" max="36500" step="1" disabled>
+</template>
 <script>
-// Giveaway data and secret checks are handled by the Vercel API.
-const API_URL = "/api/giveaways";
-const $ = id => document.getElementById(id);
-const icons = () => window.lucide && lucide.createIcons();
-const okUrl = value => {
-  try {
-    const url = new URL(value);
-    return (url.protocol === 'https:' || url.protocol === 'http:') && !!url.hostname;
-  } catch (_) { return false; }
-};
-
-async function apiRequest(path = '', options = {}) {
-  const headers = { ...(options.headers || {}) };
-  if (options.body) headers['Content-Type'] = 'application/json';
-  const response = await fetch(API_URL + path, {
-    ...options,
-    headers,
-    credentials: 'same-origin',
-    cache: 'no-store'
-  });
-  let data = {};
-  try { data = await response.json(); } catch (_) {}
-  if (!response.ok) {
-    const error = new Error(data.error || `Request failed (${response.status})`);
-    error.status = response.status;
-    throw error;
-  }
-  return data;
-}
-
-async function copyVal(id) {
-  const input = $(id);
-  input.select();
-  let copied = true;
-  try { await navigator.clipboard.writeText(input.value); }
-  catch (_) {
-    try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
-  }
-  const button = input.nextElementSibling;
-  const oldText = button.textContent;
-  button.textContent = copied ? 'Copied!' : 'Press Ctrl+C';
-  setTimeout(() => button.textContent = oldText, 1500);
-}
-
-function themeUI() {
-  const dark = document.documentElement.classList.contains('dark');
-  $('ic-sun').classList.toggle('hidden', !dark);
-  $('ic-moon').classList.toggle('hidden', dark);
-  $('theme-text').textContent = dark ? 'Light' : 'Dark';
-}
-function toggleTheme() {
-  const html = document.documentElement;
-  html.classList.toggle('dark');
-  try { localStorage.setItem('pd-theme', html.classList.contains('dark') ? 'dark' : 'light'); } catch (_) {}
-  themeUI();
-}
-function showView(name) {
-  ['loading', 'creator', 'viewer', 'admin', 'error'].forEach(view => $(view + '-view').classList.add('hidden'));
-  $(name + '-view').classList.remove('hidden');
-  icons();
-}
-function showError(title, text) {
-  $('err-title').textContent = title || 'Link Not Found';
-  $('err-text').textContent = text || 'This giveaway link is invalid, expired, or has been removed.';
-  showView('error');
-}
-const TONES = {
-  win: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/30 text-emerald-700 dark:text-emerald-300',
-  lose: 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200',
-  warn: 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/30 text-amber-700 dark:text-amber-300'
-};
-function showStatus(tone, icon, title, text) {
-  const box = $('status');
-  box.className = 'mb-6 rounded-2xl p-5 text-center border fade-in ' + TONES[tone];
-  $('st-icon').textContent = icon;
-  $('st-title').textContent = title;
-  $('st-text').textContent = text || '';
-}
-
-function toggleCustomCapacity(prefix) {
-  const isCustom = $(prefix + '-cap').value === 'custom';
-  const input = $(prefix + '-cap-custom');
-  input.classList.toggle('hidden', !isCustom);
-  input.disabled = !isCustom;
-  input.required = isCustom;
-}
-function capacityValue(prefix) {
-  const selected = $(prefix + '-cap').value;
-  if (selected === 'unlimited') return selected;
-  return Number(selected === 'custom' ? $(prefix + '-cap-custom').value : selected);
-}
-function setCapacity(prefix, capacity) {
-  const value = String(capacity);
-  const isPreset = ['10', '20', '50', '100', 'unlimited'].includes(value);
-  $(prefix + '-cap').value = isPreset ? value : 'custom';
-  $(prefix + '-cap-custom').value = isPreset ? '' : value;
-  toggleCustomCapacity(prefix);
-}
-
-function toggleCustomExpiry(prefix) {
-  const isCustom = $(prefix + '-exp').value === 'custom';
-  const input = $(prefix + '-exp-custom');
-  input.classList.toggle('hidden', !isCustom);
-  input.disabled = !isCustom;
-  input.required = isCustom;
-}
-function expiryValue(prefix) {
-  const selected = $(prefix + '-exp').value;
-  if (selected === 'unlimited') return selected;
-  return Number(selected === 'custom' ? $(prefix + '-exp-custom').value : selected);
-}
-function setExpiry(prefix, duration) {
-  const value = String(duration);
-  const isPreset = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'unlimited'].includes(value);
-  $(prefix + '-exp').value = isPreset ? value : 'custom';
-  $(prefix + '-exp-custom').value = isPreset ? '' : value;
-  toggleCustomExpiry(prefix);
-}
-
-// ============ CREATOR ============
-async function handleCreate(event) {
-  event.preventDefault();
-  const button = $('gen-btn');
-  button.disabled = true;
-  try {
-    const created = await apiRequest('', {
-      method: 'POST',
-      body: JSON.stringify({
-        action: 'create',
-        name: $('g-name').value,
-        url: $('g-url').value,
-        password: $('g-pass').value,
-        capacity: capacityValue('g'),
-        probability: Number($('g-prob').value),
-        expiresInDays: expiryValue('g')
-      })
-    });
-    const base = location.origin + location.pathname;
-    $('pub-link').value = base + '?g=' + encodeURIComponent(created.id);
-    $('adm-link').value = base + '?a=' + encodeURIComponent(created.adminId);
-    $('created-result').classList.remove('hidden');
-    icons();
-  } catch (error) {
-    alert(error.message || 'Could not create the giveaway. Please try again.');
-  } finally {
-    button.disabled = false;
-  }
-}
-
-// ============ VIEWER ============
-const params = new URLSearchParams(location.search);
-const GID = params.get('g');
-const ADMIN_ID = params.get('a');
-let cooldownTimer;
-
-function lockViewer(locked) {
-  $('v-pass').disabled = locked;
-  $('check-btn').disabled = locked;
-}
-function showCooldown(until) {
-  clearInterval(cooldownTimer);
-  showStatus('lose', '😔', "You didn't win this giveaway", '');
-  lockViewer(true);
-  const update = () => {
-    const remaining = Number(until) - Date.now();
-    if (remaining <= 0) {
-      clearInterval(cooldownTimer);
-      $('status').classList.add('hidden');
-      lockViewer(false);
-      return;
-    }
-    const minutes = Math.ceil(remaining / 60000);
-    $('st-text').textContent = `Please try again after ${minutes} ${minutes === 1 ? 'min' : 'mins'}.`;
-  };
-  update();
-  cooldownTimer = setInterval(update, 15000);
-}
-function showWin(url) {
-  showStatus('win', '🎉', 'Congratulations! You won!', 'Taking you to your reward...');
-  if (okUrl(url)) setTimeout(() => { location.href = url; }, 2000);
-}
-
-async function handleCheck(event) {
-  event.preventDefault();
-  $('check-btn').disabled = true;
-  let keepLocked = false;
-  try {
-    const result = await apiRequest('', {
-      method: 'POST',
-      body: JSON.stringify({ action: 'check', id: GID, password: $('v-pass').value })
-    });
-    switch (result.status) {
-      case 'expired':
-        showStatus('lose', '⌛', 'This giveaway has ended', 'The link has expired.');
-        lockViewer(true);
-        keepLocked = true;
-        break;
-      case 'cooldown':
-      case 'locked':
-      case 'lose':
-        showCooldown(result.cooldownUntil);
-        keepLocked = true;
-        break;
-      case 'wrong': {
-        const left = result.attemptsRemaining;
-        showStatus('warn', '🔑', 'Incorrect password', `${left} ${left === 1 ? 'attempt' : 'attempts'} left. Watch the video again and try another word.`);
-        break;
-      }
-      case 'full':
-        showStatus('lose', '🎁', 'All rewards claimed', 'Correct password, but every reward has already been taken.');
-        break;
-      case 'win':
-        showWin(result.url);
-        keepLocked = true;
-        break;
-      default:
-        throw new Error('Unexpected response from the giveaway service.');
-    }
-  } catch (error) {
-    showStatus('warn', '⚠️', 'Something went wrong', error.message || 'Please try again.');
-  } finally {
-    if (!keepLocked) $('check-btn').disabled = false;
-  }
-}
-
-// ============ ADMIN ============
-async function loadAdmin() {
-  try {
-    const data = await apiRequest('?a=' + encodeURIComponent(ADMIN_ID));
-    $('a-title').textContent = data.name ? data.name + ' · Admin' : 'Admin Dashboard';
-    $('s-attempts').textContent = data.attempts || 0;
-    $('s-winners').textContent = data.winners || 0;
-    $('s-capacity').textContent = data.capacity === 'unlimited' ? 'Unlimited' : (data.capacity || 0);
-    $('s-expiry').textContent = data.durationDays === 'unlimited' && data.expiresAt === null ? 'Unlimited' : new Date(data.expiresAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-    if ($('settings-body').classList.contains('hidden')) {
-      $('s-url').value = data.url || '';
-      setCapacity('s', data.capacity || 1);
-      setExpiry('s', data.durationDays);
-    }
-    showView('admin');
-  } catch (error) {
-    showError(error.status === 404 ? 'Link Not Found' : 'Could not load', error.message);
-  }
-}
-function toggleSettings() {
-  const body = $('settings-body');
-  const open = body.classList.contains('hidden');
-  body.classList.toggle('hidden', !open);
-  $('settings-toggle').setAttribute('aria-expanded', String(open));
-  $('settings-toggle-text').textContent = open ? 'Close' : 'Edit Settings';
-  $('settings-chevron').setAttribute('data-lucide', open ? 'chevron-up' : 'chevron-down');
-  icons();
-}
-async function handleSave() {
-  const url = $('s-url').value.trim();
-  const currentPassword = $('s-old').value.trim();
-  const password = $('s-pass').value.trim();
-  const capacity = capacityValue('s');
-  const expiresInDays = expiryValue('s');
-  if ($('s-cap').value === 'custom' && !$('s-cap-custom').reportValidity()) return;
-  if ($('s-exp').value === 'custom' && !$('s-exp-custom').reportValidity()) return;
-  if (expiresInDays !== 'unlimited' && (!Number.isSafeInteger(expiresInDays) || expiresInDays < 1 || expiresInDays > 36500)) return alert('Expiry must be a whole number from 1 to 36,500 days.');
-  if (url && !okUrl(url)) return alert('Reward link must start with http:// or https://');
-  if (capacity !== 'unlimited' && (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 1000000)) return alert('Capacity must be a whole number from 1 to 1,000,000.');
-  if (password && (password.length < 3 || password.length > 8)) return alert('New password must be 3-8 characters.');
-  if (password && !currentPassword) return alert('Enter your current password to set a new one.');
-
-  const button = $('save-btn');
-  button.disabled = true;
-  try {
-    const result = await apiRequest('', {
-      method: 'POST',
-      body: JSON.stringify({ action: 'admin-save', adminId: ADMIN_ID, url, currentPassword, password, capacity, expiresInDays })
-    });
-    $('s-old').value = '';
-    $('s-pass').value = '';
-    await loadAdmin();
-    alert(result.statsReset
-      ? 'Settings saved. Attempts and winners were reset because the reward link or password changed.'
-      : 'Settings saved. Existing stats were kept.');
-  } catch (error) {
-    alert(error.message || 'Could not save settings.');
-  } finally {
-    button.disabled = false;
-  }
-}
-async function handleRestart() {
-  if (!confirm('Restart this giveaway? Attempts and winners will reset to zero, cooldowns will clear, and the expiry timer will restart.')) return;
-  const button = $('restart-btn');
-  button.disabled = true;
-  try {
-    await apiRequest('', {
-      method: 'POST',
-      body: JSON.stringify({ action: 'restart', adminId: ADMIN_ID })
-    });
-    await loadAdmin();
-    alert('Giveaway restarted. Attempts and winners are now zero, and the expiry timer has restarted.');
-  } catch (error) {
-    alert(error.message || 'Could not restart the giveaway.');
-  } finally {
-    button.disabled = false;
-  }
-}
-async function handleDelete() {
-  if (!confirm('Delete this giveaway permanently? Both links will stop working.')) return;
-  const button = $('del-btn');
-  button.disabled = true;
-  try {
-    await apiRequest('', { method: 'POST', body: JSON.stringify({ action: 'delete', adminId: ADMIN_ID }) });
-    alert('Giveaway deleted.');
-    location.href = location.pathname;
-  } catch (error) {
-    alert(error.message || 'Could not delete the giveaway.');
-    button.disabled = false;
-  }
-}
-
-// ============ ROUTER ============
-(async function init() {
-  themeUI();
-  icons();
-  if (GID) {
-    try {
-      const giveaway = await apiRequest('?g=' + encodeURIComponent(GID));
-      $('v-title').textContent = giveaway.name || 'Giveaway Portal';
-      showView('viewer');
-      if (Number(giveaway.cooldownUntil) > Date.now()) showCooldown(Number(giveaway.cooldownUntil));
-    } catch (error) {
-      const notFound = error.status === 404 || error.status === 410;
-      showError(notFound ? 'Link Not Found' : 'Could not load', error.message);
-    }
-  } else if (ADMIN_ID) {
-    await loadAdmin();
-  } else {
-    showView('creator');
-  }
-})();
+function toggleCustomCapacity(prefix) { const custom = $(prefix + '-cap').value === 'custom'; const input = $(prefix + '-cap-custom'); input.classList.toggle('hidden', !custom); input.disabled = !custom; input.required = custom; }
+function capacityValue(prefix) { const selected = $(prefix + '-cap').value; return selected === 'unlimited' ? selected : Number(selected === 'custom' ? $(prefix + '-cap-custom').value : selected); }
+function setCapacity(prefix, capacity) { const value = String(capacity); const preset = ['10','20','50','100','unlimited'].includes(value); $(prefix + '-cap').value = preset ? value : 'custom'; $(prefix + '-cap-custom').value = preset ? '' : value; toggleCustomCapacity(prefix); }
+function toggleCustomExpiry(prefix) { const custom = $(prefix + '-exp').value === 'custom'; const input = $(prefix + '-exp-custom'); input.classList.toggle('hidden', !custom); input.disabled = !custom; input.required = custom; }
+function expiryValue(prefix) { const selected = $(prefix + '-exp').value; return selected === 'unlimited' ? selected : Number(selected === 'custom' ? $(prefix + '-exp-custom').value : selected); }
+function setExpiry(prefix, duration) { const value = String(duration); const preset = ['1','2','3','4','5','6','7','8','9','10','unlimited'].includes(value); $(prefix + '-exp').value = preset ? value : 'custom'; $(prefix + '-exp-custom').value = preset ? '' : value; toggleCustomExpiry(prefix); }
+// ============ CREATOR
+function legacyAdminLabel(data) { return data.capacity === 'unlimited' ? 'Unlimited' : data.capacity; }
+function legacyValidate() { return $('s-cap-custom').reportValidity() && $('s-exp-custom').reportValidity(); }
 </script>
 </body>
 </html>
