@@ -37,13 +37,21 @@ const rows=[
 ['three-tier Panchayati Raj structure from bottom to top','Gram Panchayat – Panchayat Samiti – Zila Parishad','The village level is at the bottom and the district level at the top.'],
 ['The Cornwallis Code, introduced in 1793','Establishing uniform police and judiciary reforms','The Code reorganised police and courts and kept the zamindari system.'],
 ].map(r=>[norm(r[0]),norm(r[1]),r[2],0,0,r[0]]);
+// Hindi copies of the same questions: part of the stem as written, right option as written, reason.
+const hi=[
+['किसी पहले से मौजूद नदी घाटी को चौड़ी','U-आकृति की घाटी','A V-shaped valley is the earlier river-cut form.'],
+['अनुच्छेद 165 के अंतर्गत राज्यपाल','केवल 1 और 3','Article 165 is about the Advocate General. The oath is in Article 164(3).'],
+['बिना लाइसेंस वाली विनिर्माण गतिविधियों','Industrial Entrepreneurs Memoranda','Industries that need no licence file an Industrial Entrepreneurs Memorandum.'],
+];
 const files=fs.readdirSync(D).flatMap(f=>f.endsWith('.json')?[f]:fs.readdirSync(D+f).map(g=>f+'/'+g));
 for(const f of files){const j=JSON.parse(fs.readFileSync(D+f));let ch=0;
  j.q.forEach((q,i)=>{const s=norm(q.s);for(const r of rows){if(!s.includes(r[0]))continue;const a=q.o.findIndex(o=>norm(o)===r[1]||r[1].endsWith('arc2')&&/[\u0900-\u097f].*\(ARC\)\D*2/.test(o)); // one paper has these options in Hindi
   if(a<0){console.log('option not found',f,i+1,q.o.join(' / ').slice(0,150));continue}
   r[3]++;if(q.a===a)continue;
   const old=q.o[q.a].replace(/<[^>]+>/g,'');q.a=a;q.note=`The source key says "${old}". ${r[2]}`;if(q.e)q.e=q.e.replace(/\s*Hence, the correct answer is option \(\d\):.*?(?=<\/p>|$)/,'');
-  r[4]++;ch=1;console.log(f,i+1,old.slice(0,40),'->',q.o[a].slice(0,40))}});
+  r[4]++;ch=1;console.log(f,i+1,old.slice(0,40),'->',q.o[a].slice(0,40))}
+  for(const [k,o,why] of hi)if(q.s.includes(k)){const a=q.o.findIndex(x=>x.includes(o));if(a<0||a===q.a)continue;
+   q.note=`The source key says "${q.o[q.a]}". ${why}`;q.a=a;ch=1;console.log(f,i+1,'->',q.o[a])}});
  if(ch)fs.writeFileSync(D+f,JSON.stringify(j))}
 for(const r of rows)if(!r[3])console.log('no match:',r[5]);
 console.log(rows.reduce((n,r)=>n+r[4],0),'keys corrected');
