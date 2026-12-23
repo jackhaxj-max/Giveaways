@@ -12,3 +12,5 @@ Run it: `python3 -m http.server 4173 -d jakassc`
 ## F64 content
 
 `tools/f64_images.py` and `tools/f64_parse.mjs` unpack the F64 page into a working folder, and `tools/f64_extract.mjs WORKDIR` writes its tests here. These tests have `p: 1` in the catalogue and are stored as `data/t/<id>/<n>.json`, 25 questions to a file. A question can carry `h` (the Hindi parts that differ from English) and `im` (WebP pictures, referenced as `<img data-i="n">`). `passages2.js` holds the F64 typing passages.
+
+After `finalize.py` or `f64_extract.mjs`, run `node tools/fix_keys.mjs`. It corrects answer keys that are wrong in the source files and adds a note to each one.
