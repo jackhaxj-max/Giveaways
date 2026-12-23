@@ -39,7 +39,7 @@ const rows=[
 ].map(r=>[norm(r[0]),norm(r[1]),r[2],0,0,r[0]]);
 const files=fs.readdirSync(D).flatMap(f=>f.endsWith('.json')?[f]:fs.readdirSync(D+f).map(g=>f+'/'+g));
 for(const f of files){const j=JSON.parse(fs.readFileSync(D+f));let ch=0;
- j.q.forEach((q,i)=>{const s=norm(q.s);for(const r of rows){if(!s.includes(r[0]))continue;const a=q.o.findIndex(o=>norm(o)===r[1]);
+ j.q.forEach((q,i)=>{const s=norm(q.s);for(const r of rows){if(!s.includes(r[0]))continue;const a=q.o.findIndex(o=>norm(o)===r[1]||r[1].endsWith('arc2')&&/[\u0900-\u097f].*\(ARC\)\D*2/.test(o)); // one paper has these options in Hindi
   if(a<0){console.log('option not found',f,i+1,q.o.join(' / ').slice(0,150));continue}
   r[3]++;if(q.a===a)continue;
   const old=q.o[q.a].replace(/<[^>]+>/g,'');q.a=a;q.note=`The source key says "${old}". ${r[2]}`;if(q.e)q.e=q.e.replace(/\s*Hence, the correct answer is option \(\d\):.*?(?=<\/p>|$)/,'');
