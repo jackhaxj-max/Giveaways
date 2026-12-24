@@ -72,6 +72,14 @@ main>*{min-width:0}
 .setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
 .setc{padding:1rem;display:grid;gap:.7rem}.setc .btns{display:flex;gap:.5rem}
 .empty{padding:2rem;text-align:center;color:var(--mute)}
+/* one-liners */
+.tiles.four{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.olbar{display:flex;gap:.6rem;scroll-margin-top:5rem}.olbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;padding:.5rem .8rem}
+.ol{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.ol li+li{border-top:1px solid var(--line)}
+.ol button,.ol div{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,.8fr);gap:.2rem .8rem;width:100%;padding:.75rem 1.1rem;text-align:left;background:none;border:0;font:inherit;color:inherit;overflow-wrap:anywhere;align-items:baseline}.ol div{grid-template-columns:2.6rem minmax(0,1fr)}
+.ol button:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}.ol .n{color:var(--mute);font-size:.88rem}.ol .a{color:var(--go)}
+.olnav{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:1rem}
+@media(max-width:560px){.ol button,.ol div{grid-template-columns:2rem minmax(0,1fr);padding:.75rem .9rem}.ol .a{grid-column:2}.tiles.four{grid-template-columns:1fr 1fr}}
 /* exam */
 body.exam{overflow:hidden}
 .ex{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;z-index:50}

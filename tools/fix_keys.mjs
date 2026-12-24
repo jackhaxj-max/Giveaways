@@ -4,6 +4,8 @@
 import fs from 'fs';
 const D='jakassc/data/t/',norm=s=>s.replace(/<[^>]+>/g,'').replace(/&\w+;/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const rows=[
+['Which of the following devices performs optical character recognition (OCR)','OCR Scanner','An OCR scanner reads printed text. A barcode reader reads barcodes only.'],
+['easiest way to sort files by name in File Explorer in Windows 11','Click the Name column header in File Explorer','Group by only puts files into groups. Clicking the Name header sorts them.'],
 ['Sequence: TRPTRTPRTRPPT','2','Only the R at positions 2 and 10 have T before and P after.'],
 ['Sequence: PTQTPTRPTPSTRPTPQT','3','The T in PTQ, PTP and PTP qualify; PTR is left out.'],
 ['In a survey, 150 people were asked about Yoga, Meditation, and Gym','15','60 + 80 + 50 − 30 − 20 − 15 + 10 = 135, and 150 − 135 = 15.'],
