@@ -1,4 +1,4 @@
-# jakassc
+# freepsc
 
 Static SSC and RRB practice site. No framework and no build tools: `index.html`, `app.js`, `styles.css`, plus JSON in `data/`.
 
@@ -27,3 +27,13 @@ node tools/fix_keys.mjs
 ```
 
 Test ids: `sct-` SSC topics, `scp-` SSC by exam, `scm-` mixed practice, `nct-` NTPC topics, `ncr-` other railway exams. One-liners are in `data/one/`, diagrams in `img/pc/`. A question can appear in a topic test, an exam paper and a practice set.
+
+## Typing
+
+`typing.js` holds the exam formats (`FMT`), marking (`markTyping`), Hindi keyboards (`INS`, `kruti`) and pages. Passages are in `passages.js`, `passages2.js` and `passages-hi.js`; `pool()` picks and trims those that fit a format.
+
+- SSC: error % = (full + half x 0.5) / words in the passage. Spelling and swapped letters are half mistakes.
+- RRB: 5% of typed words are free, then 10 words come off for each mistake. Spelling is a full mistake. Editing keys are locked.
+- `app.js` and `typing.js` share one global scope, so top-level names must not repeat.
+
+The folder is still named `jakassc` because the Vercel project uses it as its root directory. The `jk:` storage prefix keeps saved progress.
