@@ -93,9 +93,9 @@ function pool(id){if(POOL[id])return POOL[id];const P=PASSAGES,S=x=>P.filter(p=>
  else if(id==='chsl-ldc')a=[...mk(ch,1640,1860),...mk(S('CGL Mains').filter(p=>kc(p.p)<1850),1640,1860)];
  else if(id==='chsl-deo')a=mk([...ch,...cg],1990,2210);
  else if(id==='chsl-deoa'){const l=mk([...S('CHSL Mains'),...S('CHSL previous')],1750,2210),u=new Set();for(const x of l){if(u.has(x.id))continue;const y=l.find(y=>y!==x&&!u.has(y.id)&&kc(x.p)+kc(y.p)>=3700&&kc(x.p)+kc(y.p)<=4000);if(y){u.add(x.id);u.add(y.id);a.push({id:x.id+'+'+y.id,t:x.t+' and '+y.t.replace(/^.*?(\d+)$/,y.s===x.s?'$1':y.t),p:x.p+' '+y.p,s:'Long passages'})}}}
- else if(id==='ntpc')a=mk([...own,...cg,...ch],300,345,wc);
+ else if(id==='ntpc')a=mk([...own,...cg,...ch],300,315,wc);
  else if(id==='chsl-hi')a=PASSAGES_HI.map(p=>({...p}));
- else if(id==='ntpc-hi')a=mk(PASSAGES_HI,250,330,wc);
+ else if(id==='ntpc-hi')a=mk(PASSAGES_HI,250,268,wc);
  else a=[...own,...cg,...ch];
  return POOL[id]=a.map(p=>({...p,s:p.s||(/hi$/.test(id)?'Hindi passages':'General passages')}))}
 let VOC=null;const vocab=()=>VOC||=new Set([...PASSAGES,...PASSAGES_HI].flatMap(p=>p.p.split(/\s+/)).map(w=>coreW(w).toLowerCase()));
