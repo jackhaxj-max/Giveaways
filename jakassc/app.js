@@ -276,7 +276,7 @@ function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).s
  const k=h.join('/');
  const map={'':home,'ssc':ssc,'ssc/mains':mains,'ssc/repeated':repeated,'typing':()=>typing(),'ssc/mains/typing':()=>typing(),'rrb/typing':()=>typing(true),'rrb':rrb,'saved':savedPage,'progress':progress,
  'ssc/blitz':()=>subject('blitz',[['CGL Tier 2','cgl2'],['Blitz']],'blitz','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
- 'ssc/mains/current-affairs':caPage,'cgl2':cgl2Page,'cgl2/current-affairs':caPage,
+ 'ssc/mains/current-affairs':caPage,'cgl2':cgl2Page,'cgl2/current-affairs':caPage,...CA_ROUTES,
  'ssc/mains/maths':()=>subject('m-maths',[S,M,['Maths']],'ssc'),'ssc/mains/reasoning':()=>subject('m-reasoning',[S,M,['Reasoning']],'ssc'),'ssc/mains/gs':()=>subject('m-gs',[S,M,['General Studies']],'ssc'),'ssc/mains/english':()=>subject('m-english',[S,M,['English']],'ssc'),'ssc/mains/computer':compSSC,'ssc/mains/computer/one-liners':()=>olHome(false),'ssc/mains/computer/topics':()=>subject('sc-topic',[...CS,['Topic tests']],'ssc','Computer questions from SSC exams only, topic by topic. CGL questions come first, then CHSL and Delhi Police. +3 for correct, -1 for wrong.'),
  'ssc/mains/computer/pyqs':()=>subject('sc-pyq',[...CS,['PYQs']],'ssc','Computer questions sorted by the exam and year they were asked in.'),'ssc/mains/computer/practice':()=>subject('sc-mix',[...CS,['CGL practice']],'ssc','About 20 questions in 15 minutes, +3 for correct and -1 for wrong. Every set mixes topics and includes CGL questions. 52 questions come from CDS papers or are marked Practice Question in the book.'),
  'rrb/computer':compRRB,'rrb/computer/tests':()=>subject('nc-topic',[...CR,['Tests']],'rrb','NTPC computer questions, topic by topic. +1 for correct, -1/3 for wrong.'),'rrb/computer/one-liners':()=>olHome(true),'rrb/computer/railway':()=>subject('nc-rail',[...CR,['Other railway exams']],'rrb','Computer questions from Technician, ALP, Group D and RPF papers.'),'rrb/computer/more':compMore,
@@ -305,26 +305,33 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hits')?.setAttri
 addEventListener('beforeunload',saveAtt);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveAtt()});
 Promise.all([fetch('data/catalog.json').then(r=>r.json()),fetch('data/blitz-images.json').then(r=>r.json()),fetch('data/one/index.json').then(r=>r.json())]).then(([c,b,o])=>{OLX=o;TESTS=c.tests;TESTS.forEach(t=>BY[t.id]=t);bimg=b.base;addEventListener('hashchange',route);route()}).catch(()=>{app.innerHTML='<div class="empty"><h1>freepsc could not load</h1><p>Check your connection, then reload the page.</p></div>'});
 
-function caPage(){
+function caPdf(mo){return `<div class="rows"><div class="row"><div><h3>Full magazine PDF</h3><span class="mute small">Opens in Google Drive. You need to be signed in to the Google account that owns the file.</span></div><a href="https://drive.google.com/file/d/${mo.pdf}/view" target="_blank" rel="noopener">Open PDF</a></div></div>`}
+function caMonth(mo){
  const ord=(sec)=>{const k=CA_MANDATORY.indexOf(sec.t);return sec.mand?k:99};
- const body=CA_MONTHS.map(mo=>{
-  const secs=[...mo.sections.filter(x=>x.mand).sort((a,b)=>ord(a)-ord(b)),...mo.sections.filter(x=>!x.mand)];
-  const done=mo.sections.filter(x=>x.st==='ready').length;
-  return `<section><div class="head"><h2>${esc(mo.m)}</h2><span class="mute small num">${done}/${mo.sections.length} sections ready</span></div>`+
-  secs.map(sec=>{
-    const badge=sec.mand?'<span class="tag">Mandatory</span> ':'';
-    const status=sec.st==='ready'?'':`<span class="mute small">${sec.st==='partial'?'Partly added':'Not added yet'}</span>`;
-    const list=sec.qa.length?`<div class="rows">${sec.qa.map(([q,a])=>`<div class="row"><div><h3>${esc(q)}</h3></div><b>${esc(a)}</b></div>`).join('')}</div>`:'<div class="rows empty">Not added yet.</div>';
-    return `<div style="margin:.9rem 0"><div class="head"><h3>${badge}${esc(sec.t)}</h3>${status}</div>${list}</div>`;
-  }).join('')+`</section>`;
- }).join('');
- shell(`${pageHead([['Home',''],['CGL Tier 2','cgl2'],['Current affairs']],'Current affairs for CGL Mains','Seven mandatory topics come first each month. Then the rest in priority order.')}${body}`,'cgl2','Current affairs');
+ const secs=[...mo.sections.filter(x=>x.mand).sort((a,b)=>ord(a)-ord(b)),...mo.sections.filter(x=>!x.mand)];
+ const done=mo.sections.filter(x=>x.st==='ready').length;
+ return `<section id="ca-${mo.slug}"><div class="head"><h2>${esc(mo.m)}</h2><span class="mute small num">${done}/${mo.sections.length} sections ready</span></div>${caPdf(mo)}`+
+ secs.map(sec=>{
+  const badge=sec.mand?'<span class="tag">Mandatory</span> ':'';
+  const status=sec.st==='ready'?'':`<span class="mute small">${sec.st==='partial'?'Partly added':'Not added yet. Read it in the PDF above.'}</span>`;
+  const list=sec.qa.length?`<div class="rows">${sec.qa.map(([q,a])=>`<div class="row"><div><h3>${esc(q)}</h3></div><b>${esc(a)}</b></div>`).join('')}</div>`:'<div class="rows empty">Not added yet. Read it in the PDF above.</div>';
+  return `<div style="margin:.9rem 0"><div class="head"><h3>${badge}${esc(sec.t)}</h3>${status}</div>${list}</div>`;
+ }).join('')+`</section>`;
 }
+function caPage(slug){
+ const months=slug?CA_MONTHS.filter(m=>m.slug===slug):CA_MONTHS;
+ const list=months.length?months:CA_MONTHS;
+ const crumbs=slug&&months.length?[['Home',''],['CGL Tier 2','cgl2'],['Current affairs','cgl2/current-affairs'],[months[0].m]]:[['Home',''],['CGL Tier 2','cgl2'],['Current affairs']];
+ const intro=slug?'Seven mandatory topics come first. Then the rest in priority order. Sections not yet added are in the PDF.':'Each month is a section. Seven mandatory topics come first. Then the rest in priority order.';
+ shell(`${pageHead(crumbs,'Current affairs for CGL Mains',intro)}${list.map(caMonth).join('')}`,'cgl2','Current affairs');
+}
+const CA_ROUTES=Object.fromEntries(CA_MONTHS.map(m=>['cgl2/current-affairs/'+m.slug,()=>caPage(m.slug)]));
 
 function cgl2Page(){
  const bz=inG('blitz');
- const ca=CA_MONTHS.map(m=>m.m).join(', ');
+ const months=CA_MONTHS.map(mo=>{const done=mo.sections.filter(x=>x.st==='ready').length;
+  return `<section><div class="head"><h2>${esc(mo.m)}</h2><a href="#/cgl2/current-affairs/${mo.slug}">Open month</a></div><div class="rows"><div class="row"><div><h3>Current affairs, ${esc(mo.m)}</h3><span class="mute small num">${done}/${mo.sections.length} sections ready</span></div><a href="${'https://drive.google.com/file/d/'+mo.pdf+'/view'}" target="_blank" rel="noopener">PDF</a></div></div></section>`}).join('');
  shell(`${pageHead([['Home',''],['CGL Tier 2']],'CGL Tier 2 (Mains)','Blitz speed tests and current affairs for CGL Mains.')}
- <section><div class="head"><h2>Current affairs</h2><a href="#/cgl2/current-affairs">Open</a></div><div class="tiles">${tile('cgl2/current-affairs','globe','Current affairs',esc(ca))}</div></section>
+ ${months}
  <section><div class="head"><h2>Blitz</h2><a href="#/ssc/blitz">All ${bz.length} tests</a></div>${rows(bz.slice(0,4))}</section>`,'cgl2','CGL Tier 2');
 }

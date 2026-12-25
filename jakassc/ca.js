@@ -4,7 +4,7 @@
 const CA_MANDATORY=["Appointments","Schemes & Policies","International Relations","Awards & Honours","Reports & Indices","State News","National News & MoUs"];
 
 const CA_MONTHS=[
- {m:"July 2026",src:"SSC Panacea monthly magazine (July)",sections:[
+ {m:"July 2026",slug:"july-2026",pdf:"1Uos7RILLpiwasYIw16KZvW_HQapcTuX6",src:"SSC Panacea monthly magazine (July)",sections:[
   {t:"Appointments",mand:true,st:"ready",qa:[
    ["National Commission for Minorities chairperson","Harjit Singh Grewal (succeeded Iqbal Singh Lalpura; Cabinet Minister rank)"],
    ["Education Ministry (additional charge) after Dharmendra Pradhan resigned","Pralhad Joshi"],
@@ -78,7 +78,7 @@ const CA_MONTHS=[
   {t:"Important Days & Themes",mand:false,st:"pending",qa:[]},
   {t:"Miscellaneous",mand:false,st:"pending",qa:[]}
  ]},
- {m:"August 2026",src:"SSC Panacea monthly magazine (August), partial",sections:[
+ {m:"August 2026",slug:"august-2026",pdf:"1SQgDI32f7nKSOqUHxS11jp6UKcinuohi",src:"SSC Panacea monthly magazine (August), partial",sections:[
   {t:"Appointments",mand:true,st:"ready",qa:[
    ["Director General, Geological Survey of India (54th, first woman DG)","Varsha Ashok Aglawe"],
    ["Controller General of Defence Accounts","Alka Nangia Arora"],
@@ -169,7 +169,27 @@ const CA_MONTHS=[
   {t:"Economy, Banking & Finance",mand:false,st:"pending",qa:[]},
   {t:"Books, Obituaries, Days & Themes, Miscellaneous",mand:false,st:"pending",qa:[]}
  ]},
- {m:"November 2026",src:"SSC Panacea monthly magazine (November)",sections:[
+ {m:"September 2026",slug:"september-2026",pdf:"1dl2iLgHmn6rj92BJzttaYFCbxgt6MUkD",src:"SSC Panacea monthly magazine (September), not yet added",sections:[
+  {t:"Appointments",mand:true,st:"pending",qa:[]},
+  {t:"Schemes & Policies",mand:true,st:"pending",qa:[]},
+  {t:"International Relations",mand:true,st:"pending",qa:[]},
+  {t:"Awards & Honours",mand:true,st:"pending",qa:[]},
+  {t:"Reports & Indices",mand:true,st:"pending",qa:[]},
+  {t:"State News",mand:true,st:"pending",qa:[]},
+  {t:"National News & MoUs",mand:true,st:"pending",qa:[]},
+  {t:"Other topics (priority order)",mand:false,st:"pending",qa:[]}
+]},
+{m:"October 2026",slug:"october-2026",pdf:"1ah3HsZzeUUNLp6_86lPRFyuo0tozBWFs",src:"SSC Panacea monthly magazine (October), not yet added",sections:[
+  {t:"Appointments",mand:true,st:"pending",qa:[]},
+  {t:"Schemes & Policies",mand:true,st:"pending",qa:[]},
+  {t:"International Relations",mand:true,st:"pending",qa:[]},
+  {t:"Awards & Honours",mand:true,st:"pending",qa:[]},
+  {t:"Reports & Indices",mand:true,st:"pending",qa:[]},
+  {t:"State News",mand:true,st:"pending",qa:[]},
+  {t:"National News & MoUs",mand:true,st:"pending",qa:[]},
+  {t:"Other topics (priority order)",mand:false,st:"pending",qa:[]}
+]},
+{m:"November 2026",slug:"november-2026",pdf:"1JgOMyd0rNrs_lkJa8ZBpqlW31O-RT09f",src:"SSC Panacea monthly magazine (November)",sections:[
   {t:"Quick revision: 35 most likely questions",mand:false,st:"ready",qa:[
    ["CCPI 2027 top (ranks 1–3 vacant)","Denmark (4th)"],
    ["India in Climate Risk Index 2027 (1996–2025)","10th"],
