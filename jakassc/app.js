@@ -91,7 +91,7 @@ const CW=['cw-maths','cw-reasoning','cw-gs','cw-english'];
 const gt=(g,l,u,c)=>tile(G[g][1],G[g][2],l,`${N(inG(g).length)} ${u}, ${N(sum(inG(g)))} Q`,c);
 const cwTiles=()=>CW.map(g=>gt(g,G[g][0].replace('Chapterwise ',''),'chapters')).join('')+gt('vocab','Vocabulary','topics');
 const ssPapers=()=>gt('cgl1','CGL 2026 Tier 1','shifts')+gt('cpo1','CPO 2026 Paper 1','shifts');
-const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('ssc/mains/current-affairs','globe','Current affairs',`${CA_MONTHS.reduce((a,m)=>a+m.qa.length,0)} one-liners, Nov 2026`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
+const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('ssc/mains/current-affairs','globe','Current affairs',`${CA_MONTHS.reduce((a,m)=>a+m.sections.reduce((b,x)=>b+x.qa.length,0),0)} items, Jul–Nov 2026`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
 function ssc(){shell(`${pageHead([['Home',''],['SSC']],'SSC')}
  <section><div class="head"><h2>Mains</h2><a href="#/ssc/mains">Open Mains</a></div><div class="tiles">${mainsTiles()}</div></section>
  <section><div class="head"><h2>Full papers</h2></div><div class="tiles">${ssPapers()}</div></section>
@@ -305,4 +305,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hits')?.setAttri
 addEventListener('beforeunload',saveAtt);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveAtt()});
 Promise.all([fetch('data/catalog.json').then(r=>r.json()),fetch('data/blitz-images.json').then(r=>r.json()),fetch('data/one/index.json').then(r=>r.json())]).then(([c,b,o])=>{OLX=o;TESTS=c.tests;TESTS.forEach(t=>BY[t.id]=t);bimg=b.base;addEventListener('hashchange',route);route()}).catch(()=>{app.innerHTML='<div class="empty"><h1>freepsc could not load</h1><p>Check your connection, then reload the page.</p></div>'});
 
-function caPage(){shell(`${pageHead([['Home',''],['SSC','ssc'],['Mains','ssc/mains'],['Current affairs']],'Current affairs for CGL Mains','Ordered by the month they happened. Use the one-liners for quick revision.')}`+CA_MONTHS.map(m=>`<section><div class="head"><h2>${m.m}</h2><span class="mute small">${m.st}</span></div><div class="rows">${m.qa.map(([q,a])=>`<div class="row"><div><h3>${esc(q)}</h3></div><b>${esc(a)}</b></div>`).join('')}</div></section>`).join('')+'',('ssc'),'Current affairs')}
+function caPage(){
+ const ord=(sec)=>{const k=CA_MANDATORY.indexOf(sec.t);return sec.mand?k:99};
+ const body=CA_MONTHS.map(mo=>{
+  const secs=[...mo.sections.filter(x=>x.mand).sort((a,b)=>ord(a)-ord(b)),...mo.sections.filter(x=>!x.mand)];
+  const done=mo.sections.filter(x=>x.st==='ready').length;
+  return `<section><div class="head"><h2>${esc(mo.m)}</h2><span class="mute small num">${done}/${mo.sections.length} sections ready</span></div>`+
+  secs.map(sec=>{
+    const badge=sec.mand?'<span class="tag">Mandatory</span> ':'';
+    const status=sec.st==='ready'?'':`<span class="mute small">${sec.st==='partial'?'Partly added':'Not added yet'}</span>`;
+    const list=sec.qa.length?`<div class="rows">${sec.qa.map(([q,a])=>`<div class="row"><div><h3>${esc(q)}</h3></div><b>${esc(a)}</b></div>`).join('')}</div>`:'<div class="rows empty">Not added yet.</div>';
+    return `<div style="margin:.9rem 0"><div class="head"><h3>${badge}${esc(sec.t)}</h3>${status}</div>${list}</div>`;
+  }).join('')+`</section>`;
+ }).join('');
+ shell(`${pageHead([['Home',''],['SSC','ssc'],['Mains','ssc/mains'],['Current affairs']],'Current affairs for CGL Mains','Seven mandatory topics come first each month. Then the rest in priority order.')}${body}`,'ssc','Current affairs');
+}
