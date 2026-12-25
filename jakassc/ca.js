@@ -1,0 +1,41 @@
+// Current affairs for CGL Mains. Plain data, read by app.js (caPage).
+// Status: only November 2026 one-liners are loaded so far. Other months are pending.
+const CA_MONTHS=[
+ {m:'November 2026',st:'One-liners ready. Full notes pending.',qa:[
+  ['CCPI 2027 top (ranks 1–3 vacant)','Denmark (4th)'],
+  ['India in Climate Risk Index 2027 (1996–2025)','10th'],
+  ['Booker Prize 2026','M. John Harrison, "The End of Everything"'],
+  ['Super Swachh League 2025-26','Navi Mumbai'],
+  ['Golden Peacock, IFFI 2026','Aquí (Portugal–France)'],
+  ['Earthshot Prize 2026, Clean Our Air','Mahindra Last Mile Mobility'],
+  ['First Indian to get the Oskar Klein Medal','Ashoke Sen'],
+  ['India in UN E-Government Survey 2026','80th'],
+  ['India in Asia Power Index 2026','3rd (Lowy Institute)'],
+  ['Best Indian university, QS Asia 2027','IIT Delhi (66th)'],
+  ['29th Chief of the Air Staff','Air Chief Marshal Ashutosh Dixit'],
+  ['New NCLAT Chairperson','Justice Rajesh Bindal'],
+  ['Next ECB President','Pablo Hernández de Cos (Spain)'],
+  ["India's 100th Chess Grandmaster",'Anuj Shrivatri (MP)'],
+  ['Youngest F1 World Champion','Kimi Antonelli (20)'],
+  ['First Indian woman to win gold at Senior World Wrestling','Manisha Bhanwala'],
+  ['Fastest List-A double century','Vaibhav Sooryavanshi, 52 balls'],
+  ['First Indian bowler with 400 T20 wickets','Yuzvendra Chahal'],
+  ["India's first Organic Fisheries Cluster",'Soreng, Sikkim'],
+  ['First 100% organic UT','Ladakh'],
+  ['First State to declare a State Amphibian','Karnataka (Malabar Tree Toad)'],
+  ["India's first MCR2030 Resilience Hub",'GIFT City, Gujarat'],
+  ['Country that named Cyclone Akvan','Iran'],
+  ['VISTAR scheme outlay (MoSPI)','₹4,371.10 crore'],
+  ['DRDO missile tested 5 Nov from Abdul Kalam Island','Pralay'],
+  ['MALABAR 2026 venue','Yokosuka, Japan'],
+  ['Collins Word of the Year 2026','Mogging'],
+  ['116th member of the International Solar Alliance','Bahamas'],
+  ['33rd country to produce nuclear power','Bangladesh (Rooppur)'],
+  ['National Press Day','16 November'],
+  ['COP31 (UNFCCC) venue','Antalya, Türkiye'],
+  ['1st SCO Civilisational Dialogue Forum venue','Purana Qila, New Delhi'],
+  ['Interim CEO of NVIDIA after Jensen Huang resigned','Colette Kress'],
+  ['Gross GST collection, October 2026','₹2.31 lakh crore (+22.9%)'],
+  ['CGFMU corpus extended till 2031','₹5,000 crore (Mudra loans of ₹12.6 lakh crore)']
+ ]}
+];
