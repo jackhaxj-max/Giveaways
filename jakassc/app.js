@@ -58,7 +58,7 @@ const marks=n=>n===1/3?'1/3':n===2/3?'2/3':r2(n);
 const NAV=[['','home','Home'],['ssc','ssc','SSC'],['rrb','rail','RRB'],['saved','star','Saved'],['progress','chart','Progress']];
 function shell(body,active,title){
  document.body.className='';document.title=(title?title+' · ':'')+'freepsc';
- const nav=(extra)=>NAV.map(([h,i,l],k)=>`<a href="#/${h}" ${active===h?'aria-current="page"':''}>${ic(i)}${l}</a>${extra&&k===2?`<hr><a href="#/typing" ${active==='typing'?'aria-current="page"':''}>${ic('key')}Typing</a><a href="#/ssc/blitz" ${active==='blitz'?'aria-current="page"':''}>${ic('bolt')}Blitz</a><hr>`:''}`).join('');
+ const nav=(extra)=>NAV.map(([h,i,l],k)=>`<a href="#/${h}" ${active===h?'aria-current="page"':''}>${ic(i)}${l}</a>${extra&&k===2?`<hr><a href="#/typing" ${active==='typing'?'aria-current="page"':''}>${ic('key')}Typing</a><a href="#/cgl2" ${active==='cgl2'?'aria-current="page"':''}>${ic('star')}CGL Tier 2</a><hr>`:''}`).join('');
  app.innerHTML=`<a class="skip" href="#main" data-act="skip">Skip to content</a><header class="top"><a class="logo" href="#/" aria-label="freepsc home"><b>F</b><span>freepsc</span></a><div class="search">${ic('search')}<input type="search" id="find" placeholder="Search topics and papers" aria-label="Search topics and papers" autocomplete="off"><div class="hits" id="hits" hidden></div></div>${modeBtn()}</header>
  <div class="shell"><nav class="side" aria-label="Main">${nav(true)}</nav><main id="main" tabindex="-1">${body}</main></div><nav class="tabs" aria-label="Main">${nav(false)}</nav>`;
 }
@@ -82,7 +82,7 @@ function home(){
  shell(`<section class="intro"><div><h1>SSC and Railway practice, sorted by exam and subject</h1><p class="mute">Pick a level, open a subject and start a timed test in the exam screen.</p><div class="facts num"><span><b>${N(sum(TESTS.filter(t=>!/^sc-(pyq|mix)/.test(t.g))))}</b> questions</span><span><b>${N(TESTS.filter(t=>/cbt|cgl1|cpo1|alp/.test(t.g)).length)}</b> shift papers</span><span><b>${PASSAGES.length}</b> typing passages</span></div>
  ${live?`<div style="margin-top:.4rem"><a class="btn go" href="#/start/${live[0]}">Resume ${esc(part(live[0]).title)}</a></div>`:''}</div>
  <div class="panel pad target"><div class="head" style="margin:0"><h2>Today's target</h2><span class="mute num">${tg.filter(x=>x[2]).length}/3 done</span></div><ul>${tg.map(([l,k,d])=>`<li><span class="tick ${d?'on':''}">${d?ic('check'):''}</span><a href="#/${k?'start/'+k:'typing'}" style="flex:1;font-weight:600">${l}</a><span class="mute small">${d?'Done':'Start'}</span></li>`).join('')}</ul></div></section>
- <section class="two" aria-label="Exam levels"><div class="level"><a class="big" href="#/ssc">${ic('ssc')}<div><h2>SSC</h2><span class="mute">CGL, CHSL, MTS, CPO</span></div></a><div class="links"><a href="#/ssc/mains">Mains <span>Maths, Reasoning, GS, English, Computer, Typing</span></a><a href="#/ssc/blitz">Blitz <span>${inG('blitz').length} maths speed tests</span></a><a href="#/ssc/cgl-2026">CGL 2026 Tier 1 <span>${inG('cgl1').length} shifts</span></a><a href="#/ssc/chapters">Chapterwise <span>${N(sum(inG(...CW)))} questions</span></a></div></div>
+ <section class="two" aria-label="Exam levels"><div class="level"><a class="big" href="#/ssc">${ic('ssc')}<div><h2>SSC</h2><span class="mute">CGL, CHSL, MTS, CPO</span></div></a><div class="links"><a href="#/ssc/mains">Mains <span>Maths, Reasoning, GS, English, Computer, Typing</span></a><a href="#/cgl2">CGL Tier 2 <span>Blitz and current affairs</span></a><a href="#/ssc/cgl-2026">CGL 2026 Tier 1 <span>${inG('cgl1').length} shifts</span></a><a href="#/ssc/chapters">Chapterwise <span>${N(sum(inG(...CW)))} questions</span></a></div></div>
  <div class="level rail"><a class="big" href="#/rrb">${ic('rail')}<div><h2>RRB</h2><span class="mute">NTPC, Group D, ALP</span></div></a><div class="links"><a href="#/rrb/grad-cbt1">Graduate CBT 1 <span>${inG('grad-cbt1').length} shifts</span></a><a href="#/rrb/ug-cbt1-2026">Undergraduate CBT 1 <span>${inG('ug-cbt1-2026','ug-cbt1-2025').length} shifts</span></a><a href="#/rrb">NTPC chapterwise <span>${N(sum(inG('np-maths','np-reasoning','np-ga')))} questions</span></a><a href="#/rrb/group-d">Group D <span>${N(sum(inG('gd')))} science questions</span></a></div></div></section>
  <section><div class="head"><h2>Daily quiz</h2><span class="mute small">New sets every day</span></div><div class="rows">${dp.map(p=>testRow(p.t,p)).join('')}</div></section>
  <section><div class="head"><h2>Subjects</h2><a href="#/ssc/mains">All Mains</a></div><div class="tiles">${mainsTiles()}</div></section>
@@ -91,12 +91,12 @@ const CW=['cw-maths','cw-reasoning','cw-gs','cw-english'];
 const gt=(g,l,u,c)=>tile(G[g][1],G[g][2],l,`${N(inG(g).length)} ${u}, ${N(sum(inG(g)))} Q`,c);
 const cwTiles=()=>CW.map(g=>gt(g,G[g][0].replace('Chapterwise ',''),'chapters')).join('')+gt('vocab','Vocabulary','topics');
 const ssPapers=()=>gt('cgl1','CGL 2026 Tier 1','shifts')+gt('cpo1','CPO 2026 Paper 1','shifts');
-const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('ssc/mains/current-affairs','globe','Current affairs',`${CA_MONTHS.reduce((a,m)=>a+m.sections.reduce((b,x)=>b+x.qa.length,0),0)} items, Jul–Nov 2026`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
+const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
 function ssc(){shell(`${pageHead([['Home',''],['SSC']],'SSC')}
  <section><div class="head"><h2>Mains</h2><a href="#/ssc/mains">Open Mains</a></div><div class="tiles">${mainsTiles()}</div></section>
  <section><div class="head"><h2>Full papers</h2></div><div class="tiles">${ssPapers()}</div></section>
  <section><div class="head"><h2>Chapterwise previous questions</h2><a href="#/ssc/chapters">Open chapters</a></div><div class="tiles">${cwTiles()}</div></section>
- <section><div class="head"><h2>Blitz</h2><a href="#/ssc/blitz">All ${inG('blitz').length} tests</a></div>${rows(inG('blitz').slice(0,4))}</section>
+ <section><div class="head"><h2>CGL Tier 2</h2><a href="#/cgl2">Open</a></div><div class="tiles">${tile('cgl2','star','CGL Tier 2','Blitz and current affairs')}</div></section>
  <section><div class="head"><h2>Most repeated</h2><a href="#/ssc/repeated">See all</a></div><div class="tiles">${inG('rep-en','rep-gs').sort((a,b)=>b.n-a.n).slice(0,6).map(t=>tile('topic/'+t.id,'repeat',t.t,N(t.n)+' Q')).join('')}</div></section>
  <section><div class="head"><h2>Extra GS</h2></div><div class="tiles">${gt('upsc','UPSC Prelims GS','papers')}</div></section>`,'ssc','SSC')}
 function chapters(){shell(`${pageHead([['Home',''],['SSC','ssc'],['Chapterwise']],'SSC chapterwise questions','Previous questions from CGL, CHSL, MTS, CPO, Steno and other exams, sorted by chapter. Each question shows where it was asked.')}<div class="tiles">${cwTiles()}</div>`,'ssc','SSC chapterwise')}
@@ -275,8 +275,8 @@ function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).s
  const S=['SSC','ssc'],M=['Mains','ssc/mains'],R=['RRB','rrb'];
  const k=h.join('/');
  const map={'':home,'ssc':ssc,'ssc/mains':mains,'ssc/repeated':repeated,'typing':()=>typing(),'ssc/mains/typing':()=>typing(),'rrb/typing':()=>typing(true),'rrb':rrb,'saved':savedPage,'progress':progress,
- 'ssc/blitz':()=>subject('blitz',[S,['Blitz']],'blitz','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
- 'ssc/mains/current-affairs':caPage,
+ 'ssc/blitz':()=>subject('blitz',[['CGL Tier 2','cgl2'],['Blitz']],'blitz','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
+ 'ssc/mains/current-affairs':caPage,'cgl2':cgl2Page,'cgl2/current-affairs':caPage,
  'ssc/mains/maths':()=>subject('m-maths',[S,M,['Maths']],'ssc'),'ssc/mains/reasoning':()=>subject('m-reasoning',[S,M,['Reasoning']],'ssc'),'ssc/mains/gs':()=>subject('m-gs',[S,M,['General Studies']],'ssc'),'ssc/mains/english':()=>subject('m-english',[S,M,['English']],'ssc'),'ssc/mains/computer':compSSC,'ssc/mains/computer/one-liners':()=>olHome(false),'ssc/mains/computer/topics':()=>subject('sc-topic',[...CS,['Topic tests']],'ssc','Computer questions from SSC exams only, topic by topic. CGL questions come first, then CHSL and Delhi Police. +3 for correct, -1 for wrong.'),
  'ssc/mains/computer/pyqs':()=>subject('sc-pyq',[...CS,['PYQs']],'ssc','Computer questions sorted by the exam and year they were asked in.'),'ssc/mains/computer/practice':()=>subject('sc-mix',[...CS,['CGL practice']],'ssc','About 20 questions in 15 minutes, +3 for correct and -1 for wrong. Every set mixes topics and includes CGL questions. 52 questions come from CDS papers or are marked Practice Question in the book.'),
  'rrb/computer':compRRB,'rrb/computer/tests':()=>subject('nc-topic',[...CR,['Tests']],'rrb','NTPC computer questions, topic by topic. +1 for correct, -1/3 for wrong.'),'rrb/computer/one-liners':()=>olHome(true),'rrb/computer/railway':()=>subject('nc-rail',[...CR,['Other railway exams']],'rrb','Computer questions from Technician, ALP, Group D and RPF papers.'),'rrb/computer/more':compMore,
@@ -318,5 +318,13 @@ function caPage(){
     return `<div style="margin:.9rem 0"><div class="head"><h3>${badge}${esc(sec.t)}</h3>${status}</div>${list}</div>`;
   }).join('')+`</section>`;
  }).join('');
- shell(`${pageHead([['Home',''],['SSC','ssc'],['Mains','ssc/mains'],['Current affairs']],'Current affairs for CGL Mains','Seven mandatory topics come first each month. Then the rest in priority order.')}${body}`,'ssc','Current affairs');
+ shell(`${pageHead([['Home',''],['CGL Tier 2','cgl2'],['Current affairs']],'Current affairs for CGL Mains','Seven mandatory topics come first each month. Then the rest in priority order.')}${body}`,'cgl2','Current affairs');
+}
+
+function cgl2Page(){
+ const bz=inG('blitz');
+ const ca=CA_MONTHS.map(m=>m.m).join(', ');
+ shell(`${pageHead([['Home',''],['CGL Tier 2']],'CGL Tier 2 (Mains)','Blitz speed tests and current affairs for CGL Mains.')}
+ <section><div class="head"><h2>Current affairs</h2><a href="#/cgl2/current-affairs">Open</a></div><div class="tiles">${tile('cgl2/current-affairs','globe','Current affairs',esc(ca))}</div></section>
+ <section><div class="head"><h2>Blitz</h2><a href="#/ssc/blitz">All ${bz.length} tests</a></div>${rows(bz.slice(0,4))}</section>`,'cgl2','CGL Tier 2');
 }
