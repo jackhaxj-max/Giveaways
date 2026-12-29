@@ -24,7 +24,7 @@ let TESTS=[],BY={},OLX=[];
 const G={
  'm-maths':['Maths','ssc/mains/maths','math','SSC'],'m-reasoning':['Reasoning','ssc/mains/reasoning','brain','SSC'],'m-gs':['General Studies','ssc/mains/gs','globe','SSC'],'m-english':['English','ssc/mains/english','book','SSC'],'sc-topic':['Computer topic tests','ssc/mains/computer/topics','pc','SSC'],'sc-pyq':['Computer PYQs','ssc/mains/computer/pyqs','file','SSC'],'sc-mix':['Computer practice','ssc/mains/computer/practice','repeat','SSC'],
  'nc-topic':['Computer topic tests','rrb/computer/tests','pc','RRB'],'nc-rail':['Other railway computer papers','rrb/computer/railway','file','RRB'],'m-computer':['Computer from shift papers','rrb/computer/more','pc','RRB'],
- 'blitz':['Blitz','ssc/mains/blitz','bolt','SSC'],'rep-en':['Most repeated: English','ssc/repeated','repeat','SSC'],'rep-gs':['Most repeated: GS','ssc/repeated','repeat','SSC'],
+ 'blitz':['Blitz Maths','ssc/mains/blitz/maths','math','SSC'],'blitz-r':['Blitz Reasoning','ssc/mains/blitz/reasoning','brain','SSC'],'rep-en':['Most repeated: English','ssc/repeated','repeat','SSC'],'rep-gs':['Most repeated: GS','ssc/repeated','repeat','SSC'],
  'grad-cbt1':['Graduate CBT 1','rrb/grad-cbt1','file','RRB'],'ug-cbt1-2026':['Undergraduate CBT 1, 2026','rrb/ug-cbt1-2026','file','RRB'],'ug-cbt1-2025':['Undergraduate CBT 1, 2025','rrb/ug-cbt1-2025','file','RRB'],'grad-cbt2':['Graduate CBT 2','rrb/cbt2','file','RRB'],'ug-cbt2':['Undergraduate CBT 2','rrb/cbt2','file','RRB'],
  'cgl1':['CGL 2026 Tier 1','ssc/cgl-2026','file','SSC'],'cpo1':['CPO 2026 Paper 1','ssc/cpo-2026','file','SSC'],'cw-maths':['Chapterwise Maths','ssc/chapters/maths','math','SSC'],'cw-reasoning':['Chapterwise Reasoning','ssc/chapters/reasoning','brain','SSC'],'cw-gs':['Chapterwise GS','ssc/chapters/gs','globe','SSC'],'cw-english':['Chapterwise English','ssc/chapters/english','book','SSC'],'vocab':['Vocabulary','ssc/vocab','book','SSC'],'upsc':['UPSC Prelims GS','ssc/upsc','globe','SSC'],
  'np-maths':['NTPC 2026 Maths','rrb/ntpc-2026/maths','math','RRB'],'np-reasoning':['NTPC 2026 Reasoning','rrb/ntpc-2026/reasoning','brain','RRB'],'np-ga':['NTPC 2026 General Awareness','rrb/ntpc-2026/ga','globe','RRB'],'gk5':['Railway GK','rrb/gk','globe','RRB'],'gd':['Group D Science','rrb/group-d','star','RRB'],'alp':['ALP 2026 CBT 1','rrb/alp-2026','file','RRB'],
@@ -32,7 +32,7 @@ const G={
 const inG=(...g)=>TESTS.filter(t=>g.includes(t.g));
 const sum=a=>a.reduce((n,t)=>n+t.n,0);
 const isPaper=t=>/cbt|blitz|cgl1|cpo1|alp|upsc/.test(t.g);
-const scheme=t=>t.mk?t.mk:t.g==='blitz'?[1,0]:t.g==='cpo1'?[1,.25]:t.g==='upsc'?[2,2/3]:/cbt|ch-|np-|m-comp|gk5|gd|alp|prediction/.test(t.g)?[1,1/3]:[2,.5];
+const scheme=t=>t.mk?t.mk:t.g==='blitz'||t.g==='blitz-r'?[1,0]:t.g==='cpo1'?[1,.25]:t.g==='upsc'?[2,2/3]:/cbt|ch-|np-|m-comp|gk5|gd|alp|prediction/.test(t.g)?[1,1/3]:[2,.5];
 const SET=25;
 const setCount=t=>isPaper(t)||t.n<=30?0:Math.ceil(t.n/SET);
 /* key: testId or testId~setNumber */
@@ -91,7 +91,7 @@ const CW=['cw-maths','cw-reasoning','cw-gs','cw-english'];
 const gt=(g,l,u,c)=>tile(G[g][1],G[g][2],l,`${N(inG(g).length)} ${u}, ${N(sum(inG(g)))} Q`,c);
 const cwTiles=()=>CW.map(g=>gt(g,G[g][0].replace('Chapterwise ',''),'chapters')).join('')+gt('vocab','Vocabulary','topics');
 const ssPapers=()=>gt('cgl1','CGL 2026 Tier 1','shifts')+gt('cpo1','CPO 2026 Paper 1','shifts');
-const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/blitz','bolt','Blitz',`${inG('blitz').length} speed tests, 30 questions each`)+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
+const mainsTiles=()=>['m-maths','m-reasoning','m-gs','m-english'].map(g=>tile(G[g][1],G[g][2],G[g][0],`${inG(g).length} topics, ${N(sum(inG(g)))} Q`)).join('')+tile('ssc/mains/blitz','bolt','Blitz',`${inG('blitz','blitz-r').length} speed tests in Maths and Reasoning`)+tile('ssc/mains/computer','pc','Computer',`One-liners, tests, PYQs, ${N(sum(inG('sc-topic')))} Q`)+tile('typing','key','Typing','CGL, CHSL and NTPC formats');
 function ssc(){shell(`${pageHead([['Home',''],['SSC']],'SSC')}
  <section><div class="head"><h2>Mains</h2><a href="#/ssc/mains">Open Mains</a></div><div class="tiles">${mainsTiles()}</div></section>
  <section><div class="head"><h2>Full papers</h2></div><div class="tiles">${ssPapers()}</div></section>
@@ -275,8 +275,9 @@ function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).s
  const S=['SSC','ssc'],M=['Mains','ssc/mains'],R=['RRB','rrb'];
  const k=h.join('/');
  const map={'':home,'ssc':ssc,'ssc/mains':mains,'ssc/repeated':repeated,'typing':()=>typing(),'ssc/mains/typing':()=>typing(),'rrb/typing':()=>typing(true),'rrb':rrb,'saved':savedPage,'progress':progress,
- 'ssc/mains/blitz':()=>subject('blitz',[['SSC','ssc'],['Mains','ssc/mains'],['Blitz']],'ssc','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
- 'ssc/blitz':()=>subject('blitz',[['SSC','ssc'],['Mains','ssc/mains'],['Blitz']],'ssc','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
+ 'ssc/mains/blitz':blitzHub,'ssc/blitz':blitzHub,
+ 'ssc/mains/blitz/maths':()=>subject('blitz',[['SSC','ssc'],['Mains','ssc/mains'],['Blitz','ssc/mains/blitz'],['Maths']],'ssc','Maths speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
+ 'ssc/mains/blitz/reasoning':()=>subject('blitz-r',[['SSC','ssc'],['Mains','ssc/mains'],['Blitz','ssc/mains/blitz'],['Reasoning']],'ssc','Reasoning speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.'),
 'ssc/mains/current-affairs':caPage,'cgl2':cgl2Page,'cgl2/current-affairs':caPage,...CA_ROUTES,
  'ssc/mains/maths':()=>subject('m-maths',[S,M,['Maths']],'ssc'),'ssc/mains/reasoning':()=>subject('m-reasoning',[S,M,['Reasoning']],'ssc'),'ssc/mains/gs':()=>subject('m-gs',[S,M,['General Studies']],'ssc'),'ssc/mains/english':()=>subject('m-english',[S,M,['English']],'ssc'),'ssc/mains/computer':compSSC,'ssc/mains/computer/one-liners':()=>olHome(false),'ssc/mains/computer/topics':()=>subject('sc-topic',[...CS,['Topic tests']],'ssc','Computer questions from SSC exams only, topic by topic. CGL questions come first, then CHSL and Delhi Police. +3 for correct, -1 for wrong.'),
  'ssc/mains/computer/pyqs':()=>subject('sc-pyq',[...CS,['PYQs']],'ssc','Computer questions sorted by the exam and year they were asked in.'),'ssc/mains/computer/practice':()=>subject('sc-mix',[...CS,['CGL practice']],'ssc','About 20 questions in 15 minutes, +3 for correct and -1 for wrong. Every set mixes topics and includes CGL questions. 52 questions come from CDS papers or are marked Practice Question in the book.'),
@@ -328,6 +329,15 @@ function caPage(slug){
 }
 const CA_ROUTES=Object.fromEntries(CA_MONTHS.map(m=>['cgl2/current-affairs/'+m.slug,()=>caPage(m.slug)]));
 
+function blitzSec(g,title,route){
+ const all=inG(g);
+ return `<section><div class="head"><h2>${title}</h2><a href="#/${route}">All ${all.length} tests</a></div>${rows(all.slice(0,4))}</section>`;
+}
+function blitzHub(){
+ shell(`${pageHead([['Home',''],['SSC','ssc'],['Mains','ssc/mains'],['Blitz']],'Blitz','Speed tests for CGL Mains. 30 questions in 30 minutes, one mark each, nothing lost for a wrong answer.')}
+ ${blitzSec('blitz','Maths','ssc/mains/blitz/maths')}
+ ${blitzSec('blitz-r','Reasoning','ssc/mains/blitz/reasoning')}`,'ssc','Blitz');
+}
 function cgl2Page(){
  const months=CA_MONTHS.map(mo=>{const done=mo.sections.filter(x=>x.st==='ready').length;
   return `<section><div class="head"><h2>${esc(mo.m)}</h2><a href="#/cgl2/current-affairs/${mo.slug}">Open month</a></div><div class="rows"><div class="row"><div><h3>Current affairs, ${esc(mo.m)}</h3><span class="mute small num">${done}/${mo.sections.length} sections ready</span></div><a href="${'https://drive.google.com/file/d/'+mo.pdf+'/view'}" target="_blank" rel="noopener">PDF</a></div></div></section>`}).join('');
