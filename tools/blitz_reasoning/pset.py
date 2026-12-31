@@ -1,0 +1,107 @@
+from parse import *
+import unicodedata,collections
+_d=pymupdf.open('set2.pdf');_c=collections.Counter(x['width'] for p in _d for x in p.get_image_info())
+OK=lambda x:_c[x['width']]<9 and x['width']!=528
+print(_c,[len(p.get_drawings()) for p in _d])
+if 1:
+    ALL={};warn=[]
+    for i in [1]:
+        k='set';d=pymupdf.open('set2.pdf');Q={};K=dict(zip(range(1,31),'ADBCDBACADDDDCCACBCDADBCDABBAD'))
+        PQ={};z=0
+        for pn in range(1,33):
+            if pn not in(4,31):z+=1
+            PQ[pn]=z
+        for p in d:
+            S=rows(p);q=PQ.get(p.number)
+            if q is None:continue
+            a=[s[1].strip().upper() for s in S if s[0][1]>355 and s[0][0]<120 and re.fullmatch(r'\s*[a-dA-D]\s*',s[1])]
+            if a:K[q]=a[0]
+            B=[s for s in S if s[0][1]>=0 and s[0][1]<285 and not(s[0][0]<125 and re.fullmatch(r'\s*\d+\.?\s*',s[1])) and s[4]!='Calibri']
+            en=[s for s in B if s[2]!=0xff0000 and not DEV.search(s[1]) and not re.fullmatch(r'[\s/।]*',s[1])]
+            en=[(s[0],'⟦'+s[1].strip()+'⟧') +s[2:] if s[5]&1 and s[3]<10.5 else (s[0],unicodedata.normalize('NFKC',s[1]).replace('∶',':').replace('∗','*') if 'Math' in s[4] else s[1])+s[2:] for s in en]
+            Q.setdefault(q,[]).append((p,en,B))
+        T=[]
+        for q in range(1,31):
+            pg=Q[q];tag=f'set-{q}';fi=[];st=[];rr=[];figp=None
+            for p,en,B in pg:
+                T3=((161,77,240,180),(259,54,368,178),(106,216,424,261));F=[x['bbox'] for x in p.get_image_info() if OK(x)]+[tuple(g['rect']) for g in p.get_drawings() if tuple(round(v) for v in g['rect']) not in T3 and g['rect'].y0>25 and g['rect'].y1<285 and g['rect'].width<400]
+                R=group(en)
+                if F and not figp:
+                    figp=p;C=cluster(F);im=[x for x in p.get_image_info() if OK(x)]
+                    fi=[C,len(im),B]
+                    lab=[s for s in en]
+                rr.append((p,R))
+            R=[r for p,x in rr for r in x]
+            for z,r in enumerate(R):r['i']=z
+            fig=None;oi=None;fr=None
+            if fi:
+                C,n,B=fi;tb=cluster(C,30) if n<4 else None
+                if n>=4 and len(C)>=5 or n==5:
+                    C.sort(key=lambda c:c[1]);im=sorted([list(x['bbox']) for x in figp.get_image_info() if OK(x)],key=lambda c:(c[1]+c[3])/2)
+                    if len(im)==5:
+                        lo=sorted(im[1:3],key=lambda c:c[0])+sorted(im[3:5],key=lambda c:c[0])
+                        if (im[1][1]+im[1][3])/2+15>(im[4][1]+im[4][3])/2:lo=sorted(im[1:],key=lambda c:c[0])
+                        fig=im[0];oi=lo
+                    else:warn.append((tag,'imgs',len(im)))
+                else:
+                    fig=[min(c[0] for c in C),min(c[1] for c in C),max(c[2] for c in C),max(c[3] for c in C)]
+                if fig:
+                    # include labels touching figure
+                    nr=[]
+                    for r in R:
+                        ins=[s for s in r['s'] if hit(s[0],fig,2)];
+                        if any(r is y for p,x in rr if p is figp for y in x) and len(ins)>=max(1,len(r['s'])*.6):fr=r['i'];continue
+                        nr.append(r)
+                    if fr is None:fr=next((r['i'] for r in R if any(r is y for p,x in rr if p is figp for y in x) and r['y0']>fig[1]),999)-.5
+                    R=nr
+            ops=['']*4;cur=None;L=[r for r in R]
+            # last row starting with a)
+            st=[z for z,r in enumerate(L) if re.match(r'a\s?\)',r['t'])]
+            if not st:warn.append((tag,'no a)',[r['t'] for r in L][-6:]));continue
+            z0=st[0];body=L[:z0];xs={}
+            for r in L[z0:]:
+                t='';
+                seg=[]
+                for s in r['s']:
+                    m=list(OPT.finditer(s[1]))
+                    if m and (m[0].start()==0 or m[0].start()>0):
+                        pos=0
+                        if m[0].start()>0 and s[1][:m[0].start()].strip():seg.append([None,s[0][0],s[1][:m[0].start()]])
+                        for j,y in enumerate(m):
+                            seg.append([y[1],s[0][0]+(s[0][2]-s[0][0])*y.start()/len(s[1]),s[1][y.end():m[j+1].start() if j+1<len(m) else None]])
+                    else:
+                        if seg and (s[0][0]-pe<40):seg[-1][2]+=(' ' if s[0][0]-pe>1.5 else '')+s[1]
+                        else:seg.append([None,s[0][0],s[1]])
+                    pe=s[0][2]
+                for l,x,t in seg:
+                    if l:
+                        cur='abcd'.index(l);xs[cur]=x
+                        if ops[cur]:warn.append((tag,'dup option',l))
+                        ops[cur]=t.strip()
+                    elif cur is not None:
+                        c=max((c for c in xs if xs[c]<=x+8),key=lambda c:(c//2 if len({round(v/60) for v in xs.values()})>1 else c,xs[c]),default=cur) if len({round(v/60) for v in xs.values()})>1 else cur
+                        ops[c]+=' '+t.strip()
+            ops=[re.sub(r'\s*/\s*$','',re.sub(r'\s+',' ',x)).strip() for x in ops]
+            allx=[s[0] for r in body for s in r['s']]
+            right=max(x[2] for x in allx);left=min(x[0] for x in allx)
+            if fig:
+                a=[r for r in body if r['i']<fr];b=[r for r in body if r['i']>fr]
+            else:a,b=body,[]
+            TX=lambda t:t.replace(' ( ):',':')
+            f=lambda R:''.join('<p>'+E(TX(x))+'</p>' for x in para(R,right,left)) if R else ''
+            s=f(a)
+            if fig and tag!='06-11':s+='<p>'+crop(figp,fig,f'{tag}')%'Question figure'+'</p>'
+            s+=f(b)
+            if oi:ops=[crop(figp,c,f'{tag}{l}',1)%f'Option {l.upper()}' for c,l in zip(oi,'abcd')]
+            else:ops=[E(x) for x in ops]
+            if tag=='02-22':ops=['K28T','C118K','R58Q','P238E']
+            if tag=='06-11':
+                g=sorted([x['bbox'] for x in figp.get_image_info() if x['width']==328],key=lambda c:(round(c[1]),c[0]));s=f([r for r in body if r['i']<fr]);ops=[crop(figp,c,f'{tag}{l}',1)%f'Option {l.upper()}' for c,l in zip(g,'abcd')]
+            if any(not x for x in ops):warn.append((tag,'empty option',ops))
+            if len(set(ops))<4:warn.append((tag,'same option',ops))
+            if len(s)<40:warn.append((tag,'short',s))
+            T.append({'n':q,'s':s,'o':ops,'a':'ABCD'.index(K[q]),'fig':bool(fig)})
+        ALL[k]=T
+    json.dump(ALL,open('set.json','w'),ensure_ascii=False,indent=0)
+    print(sum(map(len,ALL.values())),sum(q['fig'] for t in ALL.values() for q in t))
+    for w in warn:print(w)

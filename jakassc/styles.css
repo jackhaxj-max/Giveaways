@@ -166,3 +166,11 @@ dialog form,dialog .in{display:grid;gap:1rem}.acts{display:flex;gap:.6rem;justif
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}.tabs a{flex-direction:column;gap:.1rem;font-size:.76rem;padding:.5rem .2rem;border-radius:0}.tabs a[aria-current]{color:var(--brand)}main{padding-bottom:6rem}.intro,.two{grid-template-columns:minmax(0,1fr)}.modet{display:none}.who span,.exh .sub{display:none}}
 @media(max-width:560px){.stem{overflow-x:auto}.stem.rt img[src^="img/q"]{max-width:640px}.exh .clock{font-size:1rem;padding:.35rem .55rem}.exh .btn{padding:.3rem .6rem;min-height:36px}.lg{display:none!important}.exh .logo,.exh .who,.seg button:nth-child(2){display:none}.ins{padding:.6rem}.ins>div{padding:1rem}.ins th,.ins td{padding:.4rem .35rem;font-size:.85rem}.top{gap:.6rem;flex-wrap:nowrap}.logo span{display:none}.res{grid-template-columns:1fr;justify-items:center}.kv{width:100%}.exh{padding:.45rem .6rem;gap:.35rem}.exh .ttl{flex-basis:100%;order:-1}.exb{padding:.5rem}.exf{padding:.5rem;gap:.4rem}.exf .btn{padding:.4rem .5rem;font-size:.88rem;flex:1}.exf .sp{display:none}.ty{padding:.5rem;gap:.5rem}.clock small{display:none}.row .btn{padding:.3rem .7rem}.links span{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.jump{position:sticky;top:64px;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.3rem;margin-bottom:1.4rem}
+.jump button{min-height:44px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.3rem .4rem}
+.jump button:hover{background:var(--bg)}
+.jump [aria-current]{background:var(--brand);color:var(--brand-ink)}
+.jump .num{font-weight:500;opacity:.8}
+.bzs{scroll-margin-top:134px;outline:0;margin-bottom:2rem}
+.bzs>p{margin:-.3rem 0 .7rem}
