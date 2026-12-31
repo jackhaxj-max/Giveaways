@@ -6,6 +6,7 @@ cat=json.load(open('jakassc/data/catalog.json'));T=[t for t in cat['tests'] if n
 new={'blitz':[],'blitz-r':[],'rz-ws':[]}
 def save(id,g,t,qs,m,**k):
     for q in qs:assert len(q['o'])==4 and all(q['o']) and q['s'] and 0<=q['a']<4,(id,q)
+    for q in qs:q['s']=re.sub(r'(?<=[a-z])- (?=[a-z])','-',q['s']);q['o']=[re.sub(r'(?<=[a-z])- (?=[a-z])','-',o) for o in q['o']]
     json.dump({'q':qs},open(OUT+id+'.json','w'),ensure_ascii=False,separators=(',',':'));new[g].append({'id':id,'g':g,'t':t,'n':len(qs),'m':m,**k})
 for n in(18,19,20):
     s=open(f'google_drive/TEST- {n}.html',encoding='utf8').read();i=s.index('const QUESTIONS = [');Q,_=json.JSONDecoder().raw_decode(s[i+18:])
